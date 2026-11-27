@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,18 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
+  },
+  // Keep old WordPress URLs working after launch
+  async redirects() {
+    return [
+      { source: "/services", destination: "/specialties", permanent: true },
+      { source: "/hello-world", destination: "/blog", permanent: true },
+      { source: "/category/:path*", destination: "/blog", permanent: true },
+      { source: "/author/:path*", destination: "/about", permanent: true },
+    ];
   },
 };
 
