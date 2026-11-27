@@ -46,7 +46,7 @@ export default async function PostPage({ params }: Props) {
             <p className="text-sm text-muted">
               <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.readTime} · SHT Healthcare Team
             </p>
-            <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-[10px]">
+            <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl">
               <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
             </div>
             <div className="prose-sht mt-10" dangerouslySetInnerHTML={{ __html: p.body }} />
@@ -56,7 +56,7 @@ export default async function PostPage({ params }: Props) {
           </article>
           <aside className="lg:col-span-4">
             <div className="sticky top-24 grid gap-6">
-              <div className="rounded-[10px] bg-navy-900 p-7 text-white">
+              <div className="rounded-3xl bg-navy-900 p-7 text-white">
                 <h2 className="text-2xl text-white">Have a question?</h2>
                 <p className="mt-2 text-white/75">Our coordinators can answer on WhatsApp, 24/7.</p>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-5 w-full">

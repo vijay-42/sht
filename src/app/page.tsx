@@ -1,546 +1,382 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Languages, Phone, ShieldCheck } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import VideoCard from "@/components/VideoCard";
-import { WhatsAppIcon } from "@/components/icons";
-import { CTABanner, FAQList, Kicker, SectionHeading } from "@/components/ui";
-import {
-  faqs,
-  regions,
-  services,
-  specialties,
-  steps,
-  testimonials,
-  treatments,
-  whyUs,
-} from "@/lib/content";
+import { Icon, WhatsAppIcon } from "@/components/icons";
+import { CTABanner, CheckList, FAQList, Kicker, MoreLink, SectionHeading } from "@/components/ui";
+import { faqs, regions, services, specialties, steps, testimonials, treatments, whyUs } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
-const totalVideos =
-  testimonials.success.videos.length +
-  testimonials.hospital.videos.length +
-  testimonials.treatments.videos.length;
+const totalVideos = testimonials.success.videos.length + testimonials.hospital.videos.length + testimonials.treatments.videos.length;
+const marqueePhotos = ["g10", "g11", "g13", "g15", "g17", "g20", "g23", "g24", "g28", "g30", "g32", "g34"];
 
 export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="overflow-hidden">
-        <div className="container-x grid gap-14 pt-12 pb-20 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-28">
-          <div className="animate-fade-up lg:col-span-7 lg:pt-6">
-            <Kicker>
-              Medical travel from the GCC &amp; Africa to Bengaluru
-            </Kicker>
-            <h1 className="display mt-8">
-              Treatment in India,
-              <br className="hidden sm:block" />{" "}
-              <em className="text-brand-600">looked after</em> from start to
-              finish.
-            </h1>
-            <p
-              lang="ar"
-              dir="rtl"
-              className="font-arabic mt-6 text-left text-xl text-muted"
-            >
-              رعاية طبية عالمية في الهند — نحن معك في كل خطوة
-            </p>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed">
-              We find the right hospital and specialist for your condition, then
-              handle the visa, airport pickup, hotel and interpreter — so you
-              and your family can focus on getting better.
-            </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-              <a href="#enquiry" className="btn-primary px-6 py-4 text-base">
-                Get a free estimate <ArrowRight className="size-4" />
-              </a>
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-u text-base"
-              >
-                <WhatsAppIcon className="size-5 text-[#1a9e4b]" /> WhatsApp a
-                coordinator
-              </a>
+      <section className="pt-2 sm:pt-3">
+        <div className="panel relative isolate overflow-hidden bg-paper-2">
+          <div className="pointer-events-none absolute top-1/2 -right-32 -z-10 size-[44rem] -translate-y-1/2 rounded-full bg-brand-100/70" aria-hidden="true" />
+          <div className="container-x grid items-center gap-14 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
+            <div className="animate-fade-up lg:col-span-6">
+              <Kicker>Medical travel to Bengaluru, India</Kicker>
+              <h1 className="display mt-6">
+                World-class treatment.{" "}
+                <span className="relative inline-block text-brand-600">
+                  Zero stress.
+                  <svg className="absolute -bottom-2 left-0 w-full text-leaf-500" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M2 9C60 3 160 1 298 6" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </h1>
+              <p lang="ar" dir="rtl" className="font-arabic mt-7 text-left text-xl font-medium text-ink/70">
+                رعاية طبية عالمية في الهند — نحن معك في كل خطوة
+              </p>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed">
+                We match you with the right hospital and specialist, then handle your visa, airport pickup, hotel and interpreter —
+                so your family can focus on recovery.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a href="#enquiry" className="btn-primary px-7 py-4 text-base">
+                  Get a free estimate <ArrowRight className="size-4" />
+                </a>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-white px-7 py-4 text-base shadow-sm">
+                  <WhatsAppIcon className="size-5 text-[#1a9e4b]" /> WhatsApp us
+                </a>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-ink/70">
+                <span className="flex items-center gap-1.5">
+                  <BadgeCheck className="size-4 text-brand-600" /> Free opinion &amp; estimate
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="size-4 text-brand-600" /> 100% confidential
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Languages className="size-4 text-brand-600" /> Arabic &amp; English
+                </span>
+              </div>
             </div>
 
-            <dl className="mt-16 grid max-w-xl grid-cols-3 divide-x divide-line border-y border-line">
-              {[
-                ["24/7", "On-ground support"],
-                ["9", "Medical specialties"],
-                ["Free", "Opinion & estimate"],
-              ].map(([v, l]) => (
-                <div key={l} className="px-4 py-5 first:pl-0">
-                  <dt className="text-[13px] text-muted">{l}</dt>
-                  <dd className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
-                    {v}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+            <div className="relative lg:col-span-6">
+              <div className="relative mx-auto aspect-[5/6] max-w-[30rem] overflow-hidden rounded-[2.5rem] border-[10px] border-white shadow-[0_40px_80px_-40px_rgba(11,27,51,0.45)]">
+                <Image
+                  src="/images/gallery/g31.jpg"
+                  alt="A patient at discharge, holding flowers, with the SHT Healthcare team"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 34vw, 90vw"
+                  className="object-cover"
+                />
+                <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/55 to-transparent" aria-hidden="true" />
 
-          <div className="relative lg:col-span-5">
-            <figure>
-              <div className="relative">
-                <div className="relative ml-auto aspect-[4/5] w-[88%] overflow-hidden rounded-[10px]">
-                  <Image
-                    src="/images/gallery/g31.jpg"
-                    alt="A patient being discharged, with flowers, alongside the SHT Healthcare team"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 36vw, 88vw"
-                    className="object-cover"
-                  />
+                {/* Everything sits inside the photo, 16px from the edges */}
+                <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
+                  <span className="flex items-center whitespace-nowrap gap-2 rounded-full bg-white/95 py-1.5 pr-3.5 pl-1.5 text-xs sm:text-[13px] font-semibold text-ink shadow-sm backdrop-blur">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-leaf-100 text-leaf-600">
+                      <BadgeCheck className="size-4" />
+                    </span>
+                    Real patient · Bengaluru
+                  </span>
+                  <span className="hidden rounded-full bg-ink/85 px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white backdrop-blur sm:inline-block">24/7 support</span>
                 </div>
-                <div className="absolute -bottom-10 left-0 aspect-square w-[42%] overflow-hidden rounded-[10px] border-[6px] border-paper">
-                  <Image
-                    src="/images/gallery/g28.jpg"
-                    alt="SHT Healthcare welcoming patients at the airport"
-                    fill
-                    sizes="20vw"
-                    className="object-cover"
-                  />
+
+                <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl bg-white p-3 shadow-lg">
+                  <span className="relative size-11 shrink-0 overflow-hidden rounded-full">
+                    <Image src="/images/samiulla.jpg" alt="" fill sizes="44px" className="object-cover object-top" />
+                  </span>
+                  <span className="min-w-0 flex-1 text-sm leading-tight">
+                    <span className="block font-bold text-ink">Samiulla</span>
+                    <span className="text-muted">Your coordinator</span>
+                  </span>
+                  <a href={site.phoneHref} className="btn-primary shrink-0 px-4 py-2.5 text-sm">
+                    <Phone className="size-3.5" /> Call
+                  </a>
                 </div>
               </div>
-              <figcaption className="mt-4 ml-[46%] text-[13px] leading-snug text-muted">
-                Real patients with our team in Bengaluru — at discharge, and on
-                arrival at the airport.
-              </figcaption>
-            </figure>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* WHAT WE HANDLE — plain strip */}
-      <section className="border-y border-line bg-white">
-        <div className="container-x grid grid-cols-2 lg:grid-cols-5">
-          {[
-            "Hospital & specialist",
-            "Medical visa letter",
-            "Airport & hotel",
-            "Arabic interpreter",
-            "Follow-up at home",
-          ].map((t, i) => (
-            <div
-              key={t}
-              className="border-line py-6 pr-4 max-lg:[&:nth-child(n+3)]:border-t lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
+      {/* SPECIALTY MARQUEE */}
+      <section className="overflow-hidden py-8" aria-label="Specialties">
+        <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+          {[...specialties, ...specialties].map((s, i) => (
+            <Link
+              key={`${s.slug}-${i}`}
+              href={`/specialties/${s.slug}`}
+              aria-hidden={i >= specialties.length}
+              tabIndex={i >= specialties.length ? -1 : undefined}
+              className="flex items-center gap-2.5 rounded-full border border-line bg-white py-2.5 pr-5 pl-2.5 text-[15px] font-semibold whitespace-nowrap text-ink transition hover:border-brand-300 hover:text-brand-600"
             >
-              <span className="font-serif text-sm text-muted italic">
-                {String(i + 1).padStart(2, "0")}
+              <span className="flex size-8 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+                <Icon name={s.icon} className="size-4" />
               </span>
-              <p className="mt-1 font-medium text-ink">{t}</p>
-            </div>
+              {s.name}
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* SPECIALTIES — index list */}
-      <section className="section-y">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading
-                index="01"
-                eyebrow="Specialties"
-                title="Care across nine specialties"
-                arabic="التخصصات الطبية"
-                text="We work with established multi-specialty hospitals in Bengaluru. Tell us your condition and we shortlist the right doctors for you."
-              />
-              <Link href="/specialties" className="link-u mt-8">
-                All specialties <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </div>
-          <ol className="border-t border-ink/15 lg:col-span-8">
-            {specialties.map((s, i) => (
-              <li key={s.slug} className="border-b border-ink/15">
-                <Link
-                  href={`/specialties/${s.slug}`}
-                  className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 sm:grid-cols-[3rem_1fr_5.5rem_auto] sm:gap-6 sm:py-6"
-                >
-                  <span className="font-serif text-sm text-muted italic">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block font-serif text-2xl text-ink transition-colors group-hover:text-brand-600 sm:text-[1.75rem]">
-                      {s.name}
-                    </span>
-                    <span className="mt-1 block text-[15px] text-muted">
-                      {s.short}
-                    </span>
-                  </span>
-                  <span className="relative hidden aspect-[4/3] w-[5.5rem] overflow-hidden rounded-[6px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:block">
-                    <Image
-                      src={s.image}
-                      alt=""
-                      fill
-                      sizes="88px"
-                      className="object-cover"
-                    />
-                  </span>
-                  <ArrowUpRight className="size-5 text-ink/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ADVANCED TREATMENTS — asymmetric */}
-      <section className="section-y border-t border-line bg-paper-2">
+      {/* SPECIALTIES BENTO */}
+      <section className="pt-10 pb-20 sm:pb-24 lg:pb-28">
         <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                index="02"
-                eyebrow="Advanced, non-invasive options"
-                title="Worth exploring before surgery"
-                arabic="تقنيات علاجية متقدمة"
-              />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="relative isolate flex flex-col gap-8 overflow-hidden rounded-3xl bg-brand-600 p-8 text-white sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-end lg:justify-between lg:p-12">
+              <div className="pointer-events-none absolute -top-24 right-1/4 -z-10 size-80 rounded-full border-[56px] border-white/10" aria-hidden="true" />
+              <div className="max-w-2xl">
+                <Kicker light>Specialties</Kicker>
+                <h2 className="mt-5 font-display text-4xl leading-[1.05] text-white sm:text-5xl">Nine specialties. One coordinator.</h2>
+                <p lang="ar" dir="rtl" className="font-arabic mt-3 text-left text-lg text-brand-100">
+                  التخصصات الطبية
+                </p>
+                <p className="mt-4 max-w-lg text-white/80">
+                  Tell us your condition — we shortlist established hospitals and experienced specialists in Bengaluru for you.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+                <Link href="/specialties" className="btn-white">
+                  All specialties <ArrowRight className="size-4" />
+                </Link>
+                <a
+                  href={whatsappLink("Hello SHT Healthcare, I'm not sure which specialty I need. Can you help?")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-light"
+                >
+                  <WhatsAppIcon className="size-5" /> Not sure? Ask us
+                </a>
+              </div>
             </div>
-            <p className="max-w-md text-[1.0625rem] leading-relaxed lg:col-span-5 lg:justify-self-end">
-              Specialised technologies that may help some patients avoid or
-              delay an operation. A doctor always reviews your reports first.
-            </p>
-          </div>
 
-          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            {treatments.map((t, i) => (
-              <Link
-                key={t.slug}
-                href={`/treatments/${t.slug}`}
-                className={`group ${i === 0 ? "lg:col-span-6 lg:row-span-2" : "lg:col-span-6 lg:grid lg:grid-cols-2 lg:gap-6"}`}
-              >
-                <div
-                  className={`relative overflow-hidden rounded-[10px] bg-white ${i === 0 ? "aspect-[4/3] lg:aspect-[5/4]" : "aspect-[4/3]"}`}
-                >
-                  <Image
-                    src={t.image}
-                    alt={t.name}
-                    fill
-                    sizes="(min-width: 1024px) 45vw, 100vw"
-                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div
-                  className={
-                    i === 0
-                      ? "mt-6"
-                      : "mt-5 lg:mt-0 lg:flex lg:flex-col lg:justify-center"
-                  }
-                >
-                  <span className="font-serif text-sm text-muted italic">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3
-                    className={`mt-1 font-serif font-normal ${i === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}
-                  >
-                    {t.name}
-                  </h3>
-                  <p className="mt-2 max-w-md">{t.tagline}</p>
-                  <span className="link-u mt-4 text-sm">
-                    Read more{" "}
-                    <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
-                  </span>
-                </div>
+            {specialties.map((s) => (
+              <Link key={s.slug} href={`/specialties/${s.slug}`} className="group flex items-start gap-4 rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:bg-brand-50/60">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                  <Icon name={s.icon} className="size-6" />
+                </span>
+                <span className="flex-1">
+                  <span className="block text-lg font-bold text-ink">{s.name}</span>
+                  <span className="mt-1 block text-[15px] leading-snug">{s.short}</span>
+                </span>
+                <ArrowUpRight className="size-5 shrink-0 text-ink/25 transition group-hover:text-brand-600" />
               </Link>
             ))}
+
           </div>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="section-y bg-ink text-white">
+      <section className="section-y bg-paper-2">
         <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                light
-                index="03"
-                eyebrow="How it works"
-                title="Five steps, one coordinator throughout"
-                arabic="رحلتك العلاجية في ٥ خطوات"
-              />
-            </div>
-            <div className="lg:col-span-5 lg:justify-self-end">
-              <Link
-                href="/how-it-works"
-                className="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/30 underline-offset-[6px] hover:decoration-white"
-              >
-                The full process <ArrowRight className="size-4" />
-              </Link>
-            </div>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading eyebrow="How it works" title="From your first message to the flight home" arabic="رحلتك العلاجية في ٥ خطوات" />
+            <MoreLink href="/how-it-works">See the full process</MoreLink>
           </div>
-          <ol className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="relative mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <span className="absolute top-[2.4rem] right-[10%] left-[10%] hidden h-0.5 bg-[repeating-linear-gradient(90deg,var(--color-brand-300)_0_8px,transparent_8px_16px)] lg:block" aria-hidden="true" />
             {steps.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[4.5rem_1fr] border-t border-white/20 pt-6 sm:block">
-                <span className="font-serif text-4xl text-brand-300 sm:text-5xl">
-                  {String(i + 1).padStart(2, "0")}
+              <li key={s.title} className={`relative rounded-3xl p-6 ${i === 0 ? "bg-brand-600 text-white" : "bg-white"}`}>
+                <span
+                  className={`relative z-10 flex size-12 items-center justify-center rounded-2xl font-display text-xl font-bold ${
+                    i === 0 ? "bg-white text-brand-600" : "bg-brand-50 text-brand-600"
+                  }`}
+                >
+                  {i + 1}
                 </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white sm:mt-6">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-white/60">
-                    {s.text}
-                  </p>
-                </div>
+                <h3 className={`mt-5 text-lg font-bold ${i === 0 ? "text-white" : ""}`}>{s.title}</h3>
+                <p className={`mt-2 text-[15px] leading-relaxed ${i === 0 ? "text-white/80" : ""}`}>{s.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* SERVICES */}
+      {/* ADVANCED TREATMENTS */}
       <section className="section-y">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              index="04"
-              eyebrow="What we take care of"
-              title="Everything except the treatment itself"
-              arabic="خدماتنا الأساسية"
-            />
-            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[10px]">
-              <Image
-                src="/images/gallery/g29.jpg"
-                alt="Patients from Oman with the SHT Healthcare coordinator at a hospital in Bengaluru"
-                fill
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover"
-              />
+        <div className="container-x">
+          <SectionHeading
+            align="center"
+            eyebrow="Advanced, non-invasive options"
+            title="Explore options before surgery"
+            arabic="تقنيات علاجية متقدمة"
+            text="Specialised technologies that may help some patients avoid or delay an operation — always after a doctor reviews your reports."
+          />
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {treatments.map((t) => (
+              <Link key={t.slug} href={`/treatments/${t.slug}`} className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:border-brand-200 hover:shadow-[0_30px_60px_-30px_rgba(11,27,51,0.3)]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
+                  <Image src={t.image} alt={t.name} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">{t.name}</h3>
+                  <p className="mt-2 flex-1">{t.tagline}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-600">
+                    Learn more <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES + REAL PHOTO */}
+      <section className="pb-4">
+        <div className="panel bg-ink text-white">
+          <div className="container-x grid gap-14 py-20 lg:grid-cols-12 lg:py-24">
+            <div className="lg:col-span-5">
+              <SectionHeading light eyebrow="What we handle" title="Everything except the treatment itself" arabic="خدماتنا الأساسية" />
+              <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl">
+                <Image src="/images/gallery/g29.jpg" alt="Patients from Oman with their SHT Healthcare coordinator in Bengaluru" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
+                <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur">Real patients · Bengaluru</span>
+              </div>
+            </div>
+            <div className="grid content-center gap-4 sm:grid-cols-2 lg:col-span-7">
+              {services.map((s) => (
+                <div key={s.title} className="rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition hover:bg-white/[0.09]">
+                  <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-500 text-white">
+                    <Icon name={s.icon} className="size-5" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-white">{s.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">{s.text}</p>
+                </div>
+              ))}
             </div>
           </div>
-          <dl className="grid content-start gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:pt-24">
-            {services.map((s, i) => (
-              <div key={s.title} className="border-t border-ink/15 py-7">
-                <dt className="flex items-baseline gap-3">
-                  <span className="font-serif text-sm text-muted italic">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-lg font-semibold text-ink">
-                    {s.title}
-                  </span>
-                </dt>
-                <dd className="mt-2 pl-8 leading-relaxed">{s.text}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
       {/* LEADERSHIP */}
-      <section className="section-y border-t border-line bg-white">
-        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <figure className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[10px]">
-              <Image
-                src="/images/samiulla.jpg"
-                alt="Samiulla, Co-Founder and Patient Advocate"
-                fill
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover object-top"
-              />
+      <section className="section-y">
+        <div className="container-x grid items-center gap-14 lg:grid-cols-12">
+          <div className="relative lg:col-span-5">
+            <div className="absolute -inset-3 -z-10 rotate-[-3deg] rounded-[2.5rem] bg-leaf-100" aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+              <Image src="/images/samiulla.jpg" alt="Samiulla, Co-Founder and Patient Advocate" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover object-top" />
             </div>
-            <figcaption className="mt-4 flex items-baseline justify-between text-sm">
-              <span>
-                <span className="font-semibold text-ink">Samiulla</span> —
-                Co-Founder &amp; Patient Advocate
-              </span>
-              <span lang="ar" dir="rtl" className="font-arabic text-muted">
-                سميع الله
-              </span>
-            </figcaption>
-          </figure>
-          <div className="lg:col-span-7 lg:pt-10">
-            <Kicker index="05">Why families choose us</Kicker>
-            <h2 className="mt-6 font-serif text-4xl leading-[1.1] sm:text-[3.25rem]">
-              We stay with you from the first message{" "}
-              <em className="text-brand-600">to the flight home.</em>
+          </div>
+          <div className="lg:col-span-7 lg:pl-8">
+            <Kicker>Why families choose us</Kicker>
+            <h2 className="h-section mt-5">
+              Led by people who <span className="text-brand-600">stay with you</span> every step.
             </h2>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed">
-              Samiulla is dedicated to medical coordination for international
-              patients from the GCC and beyond. He works personally with
-              patients and their families so every step is handled with care.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              <strong className="text-ink">Samiulla</strong>, our Co-Founder &amp; Patient Advocate, is dedicated to medical coordination
+              for international patients from the GCC and beyond. He works personally with patients and their families so every step
+              is handled with care.
             </p>
-            <div className="mt-12 grid gap-x-10 sm:grid-cols-2">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {whyUs.map((w) => (
-                <div key={w.title} className="border-t border-ink/15 py-6">
-                  <h3 className="font-semibold">{w.title}</h3>
+                <div key={w.title} className="rounded-2xl bg-paper-2 p-5">
+                  <h3 className="flex items-center gap-2 font-bold">
+                    <BadgeCheck className="size-5 text-leaf-600" /> {w.title}
+                  </h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed">{w.text}</p>
                 </div>
               ))}
             </div>
-            <Link href="/about" className="link-u mt-6">
-              About our team <ArrowRight className="size-4" />
-            </Link>
+            <div className="mt-8">
+              <MoreLink href="/about">About our team</MoreLink>
+            </div>
           </div>
         </div>
       </section>
 
       {/* PATIENT STORIES */}
-      <section className="section-y border-t border-line">
+      <section className="section-y bg-paper-2">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading
-              index="06"
-              eyebrow="Patient stories"
-              title="In their own words"
-              arabic="شاهد قصص نجاح مرضانا"
-            />
-            <Link href="/testimonials" className="link-u shrink-0">
-              Watch all {totalVideos} videos <ArrowRight className="size-4" />
-            </Link>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading eyebrow="Patient stories" title="Hear it from our patients" arabic="شاهد قصص نجاح مرضانا" />
+            <MoreLink href="/testimonials">Watch all {totalVideos} videos</MoreLink>
           </div>
-          <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.success.videos.slice(0, 3).map((v) => (
-              <VideoCard
-                key={v.id}
-                id={v.id}
-                title={v.title}
-                tag="Success story"
-              />
+              <VideoCard key={v.id} id={v.id} title={v.title} tag="Success story" />
             ))}
           </div>
-
-          {/* real photo strip */}
-          <div className="mt-20 grid grid-cols-3 gap-3 sm:grid-cols-6">
-            {["g11", "g13", "g15", "g24", "g30", "g34"].map((g) => (
-              <div
-                key={g}
-                className="relative aspect-square overflow-hidden rounded-[6px]"
-              >
-                <Image
-                  src={`/images/gallery/${g}.jpg`}
-                  alt="SHT Healthcare with a patient"
-                  fill
-                  sizes="(min-width: 640px) 16vw, 33vw"
-                  className="object-cover grayscale-[35%] transition duration-500 hover:grayscale-0"
-                />
+        </div>
+        <div className="mt-16 overflow-hidden" aria-label="Photos of patients with our team">
+          <div className="flex w-max animate-marquee gap-4 [animation-duration:60s]">
+            {[...marqueePhotos, ...marqueePhotos].map((g, i) => (
+              <div key={`${g}-${i}`} className="relative h-56 w-48 shrink-0 overflow-hidden rounded-3xl sm:h-64 sm:w-56">
+                <Image src={`/images/gallery/${g}.jpg`} alt={i < marqueePhotos.length ? "SHT Healthcare team with a patient" : ""} fill sizes="224px" className="object-cover" />
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[13px] text-muted">
-            From our patient gallery.{" "}
-            <Link
-              href="/gallery"
-              className="text-ink underline underline-offset-4"
-            >
-              See all photos
-            </Link>
-          </p>
         </div>
+        <p className="container-x mt-6 text-center text-sm">
+          <Link href="/gallery" className="link-u">
+            Open the full photo gallery <ArrowRight className="size-4" />
+          </Link>
+        </p>
       </section>
 
       {/* ENQUIRY */}
-      <section
-        id="enquiry"
-        className="section-y scroll-mt-20 border-t border-line bg-paper-2"
-      >
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              index="07"
-              eyebrow="Free consultation"
-              title="Tell us what you need. We'll reply with a plan."
-              arabic="احصل على استشارة مجانية"
-            />
-            <ol className="mt-10 space-y-5">
-              {[
-                ["We review", "A coordinator reads your message and reports."],
-                [
-                  "We consult",
-                  "Your case goes to a suitable specialist for an opinion.",
-                ],
-                [
-                  "You decide",
-                  "You receive a treatment plan and written estimate — no obligation.",
-                ],
-              ].map(([t, d], i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-ink/25 font-serif text-sm text-ink">
-                    {i + 1}
+      <section id="enquiry" className="scroll-mt-24 py-4">
+        <div className="panel relative isolate overflow-hidden bg-brand-700">
+          <div className="pointer-events-none absolute -top-32 -left-32 -z-10 size-[30rem] rounded-full border-[64px] border-white/5" aria-hidden="true" />
+          <div className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:py-24">
+            <div className="text-white lg:col-span-5">
+              <SectionHeading light eyebrow="Free consultation" title="Get your treatment plan & estimate" arabic="احصل على استشارة مجانية" />
+              <div className="mt-8 text-white/85">
+                <CheckList
+                  items={["A coordinator reviews your message and reports", "Your case goes to a suitable specialist", "You receive a plan and written estimate — no obligation"]}
+                  color="leaf"
+                />
+              </div>
+              <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                <a href={site.phoneHref} className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition hover:bg-white/15">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-white text-brand-700">
+                    <Phone className="size-5" />
                   </span>
-                  <div>
-                    <p className="font-semibold text-ink">{t}</p>
-                    <p className="text-[15px]">{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-10 border-t border-ink/15 pt-6 text-[15px]">
-              <p>Prefer to talk?</p>
-              <a
-                href={site.phoneHref}
-                className="mt-1 block font-serif text-3xl text-ink hover:text-brand-600"
-              >
-                {site.phone}
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                className="mt-1 block hover:text-ink"
-              >
-                {site.email}
-              </a>
+                  <span>
+                    <span className="block text-sm text-white/60">Call us</span>
+                    <span className="font-bold">{site.phone}</span>
+                  </span>
+                </a>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition hover:bg-white/15">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-whatsapp text-white">
+                    <WhatsAppIcon className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-white/60">WhatsApp</span>
+                    <span className="font-bold">Send reports instantly</span>
+                  </span>
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="lg:col-span-7">
-            <div className="card p-6 sm:p-10">
-              <EnquiryForm specialties={specialties.map((s) => s.name)} />
+            <div className="lg:col-span-7">
+              <div className="rounded-[2rem] bg-white p-6 shadow-2xl sm:p-10">
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">Tell us what you need</h3>
+                <p className="mt-1 mb-6 text-[15px]">We usually reply within a few hours.</p>
+                <EnquiryForm specialties={specialties.map((s) => s.name)} />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* COUNTRIES */}
-      <section className="border-t border-line">
-        <div className="container-x py-14">
-          <p className="kicker">Patients we support</p>
-          <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-6">
-            {regions.map((r) => (
-              <li key={r.slug}>
-                <Link href={`/patients/${r.slug}`} className="group block">
-                  <span className="font-serif text-2xl text-ink group-hover:text-brand-600 sm:text-3xl">
-                    {r.name}
-                  </span>
-                  <span
-                    lang="ar"
-                    dir="rtl"
-                    className="font-arabic block text-left text-sm text-muted"
-                  >
-                    {r.arabic}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="section-y border-t border-line">
+      {/* FAQ + COUNTRIES */}
+      <section className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading
-              index="08"
-              eyebrow="Questions"
-              title="Before you travel"
-              arabic="الأسئلة الشائعة"
-            />
-            <p className="mt-6">
-              Something else on your mind? Our coordinators answer around the
-              clock.
-            </p>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-u mt-6"
-            >
-              Ask on WhatsApp <ArrowRight className="size-4" />
+            <SectionHeading eyebrow="FAQ" title="Questions patients often ask" arabic="الأسئلة الشائعة" />
+            <p className="mt-6">Can&apos;t find your answer? Our coordinators reply around the clock.</p>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
+              <WhatsAppIcon className="size-5" /> Ask on WhatsApp
             </a>
+            <div className="mt-12">
+              <p className="text-sm font-semibold text-ink">Patients we support</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {regions.map((r) => (
+                  <Link key={r.slug} href={`/patients/${r.slug}`} className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">
+                    {r.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
           <div className="lg:col-span-8">
             <FAQList items={faqs} />

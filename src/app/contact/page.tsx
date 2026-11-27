@@ -30,7 +30,7 @@ export default function ContactPage() {
               const I = c.icon;
               const inner = (
                 <>
-                  <span className="flex size-12 items-center justify-center rounded-[6px] bg-paper-2 text-brand-600">
+                  <span className="flex size-12 items-center justify-center rounded-2xl bg-paper-2 text-brand-600">
                     <I className="size-6" />
                   </span>
                   <h2 className="mt-4 text-2xl">{c.title}</h2>
@@ -72,14 +72,14 @@ export default function ContactPage() {
               <a href={whatsappLink("Hello SHT Healthcare, I would like to share my medical reports.")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
                 <WhatsAppIcon className="size-5" /> Send reports on WhatsApp
               </a>
-              <div className="mt-10 flex items-start gap-4 rounded-[10px] bg-paper-2 p-6">
+              <div className="mt-10 flex items-start gap-4 rounded-3xl bg-paper-2 p-6">
                 <Clock className="size-6 shrink-0 text-brand-500" />
                 <div>
                   <p className="font-semibold text-navy-900">We&apos;re here around the clock</p>
                   <p className="mt-1 text-sm text-muted">Our team supports patients in multiple time zones, 7 days a week.</p>
                 </div>
               </div>
-              <div className="mt-6 overflow-hidden rounded-[10px] border border-line">
+              <div className="mt-6 overflow-hidden rounded-3xl border border-line">
                 <iframe
                   title="Bengaluru map"
                   src="https://www.google.com/maps?q=Bengaluru,Karnataka,India&output=embed"

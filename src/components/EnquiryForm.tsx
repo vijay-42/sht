@@ -22,7 +22,7 @@ export default function EnquiryForm({
     return (
       <div className="flex flex-col items-center py-8 text-center">
         <CheckCircle2 className="size-12 text-leaf-600" strokeWidth={1.5} />
-        <h3 className="mt-4 font-serif text-3xl font-normal">Enquiry received</h3>
+        <h3 className="mt-4 font-display text-3xl font-semibold">Enquiry received</h3>
         <p className="mt-2 max-w-sm text-slate-600">{state.message}</p>
         {state.whatsapp && (
           <a href={state.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
@@ -48,14 +48,14 @@ export default function EnquiryForm({
 
       <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-[13px] font-medium text-ink">
+          <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-ink">
             Full name <span className="text-heart-500">*</span>
           </label>
           <input id="name" name="name" required className="input" placeholder="Your name" autoComplete="name" aria-invalid={!!err.name} aria-describedby={err.name ? "name-error" : undefined} />
           {field("name")}
         </div>
         <div>
-          <label htmlFor="phone" className="mb-1.5 block text-[13px] font-medium text-ink">
+          <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-ink">
             WhatsApp / Phone <span className="text-heart-500">*</span>
           </label>
           <input id="phone" name="phone" type="tel" required className="input" placeholder="+966 5x xxx xxxx" autoComplete="tel" aria-invalid={!!err.phone} aria-describedby={err.phone ? "phone-error" : undefined} />
@@ -65,7 +65,7 @@ export default function EnquiryForm({
 
       {!compact && (
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-[13px] font-medium text-ink">
+          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-ink">
             Email
           </label>
           <input id="email" name="email" type="email" className="input" placeholder="you@example.com" autoComplete="email" aria-invalid={!!err.email} aria-describedby={err.email ? "email-error" : undefined} />
@@ -75,7 +75,7 @@ export default function EnquiryForm({
 
       <div className={`grid gap-4 ${compact ? "grid-cols-2" : "sm:grid-cols-2"}`}>
         <div>
-          <label htmlFor="country" className="mb-1.5 block text-[13px] font-medium text-ink">
+          <label htmlFor="country" className="mb-1.5 block text-sm font-semibold text-ink">
             Country
           </label>
           <select id="country" name="country" className="input" defaultValue="">
@@ -88,7 +88,7 @@ export default function EnquiryForm({
           </select>
         </div>
         <div>
-          <label htmlFor="specialty" className="mb-1.5 block text-[13px] font-medium text-ink">
+          <label htmlFor="specialty" className="mb-1.5 block text-sm font-semibold text-ink">
             Treatment
           </label>
           <select id="specialty" name="specialty" className="input" defaultValue={defaultSpecialty}>
@@ -104,14 +104,14 @@ export default function EnquiryForm({
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-[13px] font-medium text-ink">
+        <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-ink">
           Tell us about your condition
         </label>
         <textarea id="message" name="message" rows={compact ? 3 : 4} className="input resize-none" placeholder="Briefly describe the condition or treatment you need" />
       </div>
 
       {state.status === "error" && state.message && (
-        <div className="rounded-[6px] border border-heart-500/30 bg-heart-500/5 px-4 py-3 text-sm text-heart-600" role="alert">
+        <div className="rounded-2xl border border-heart-500/30 bg-heart-500/5 px-4 py-3 text-sm text-heart-600" role="alert">
           {state.message}
           {state.whatsapp && (
             <a href={state.whatsapp} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold underline">

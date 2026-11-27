@@ -3,7 +3,7 @@ import { posts, regions, specialties, treatments } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/about", "/specialties", "/treatments", "/how-it-works", "/testimonials", "/gallery", "/blog", "/contact", "/privacy", "/terms", "/disclaimer"];
+  const pages = ["", "/about", "/specialties", "/treatments", "/how-it-works", "/testimonials", "/gallery", "/blog", "/contact", "/qr", "/privacy", "/terms", "/disclaimer"];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p}`, priority: p === "" ? 1 : 0.7 })),
     ...specialties.map((s) => ({ url: `${site.url}/specialties/${s.slug}`, priority: 0.8 })),

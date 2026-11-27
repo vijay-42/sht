@@ -27,18 +27,18 @@ export default function HowItWorksPage() {
 
       <section className="section-y">
         <div className="container-x">
-          <ol className="border-t border-ink/15">
+          <ol className="grid gap-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="grid gap-4 border-b border-ink/15 py-10 md:grid-cols-12 md:gap-8 lg:py-14">
-                <span className="font-serif text-6xl leading-none text-brand-600 md:col-span-2 lg:text-7xl">{String(i + 1).padStart(2, "0")}</span>
+              <li key={s.title} className="grid gap-4 rounded-3xl bg-paper-2 p-8 md:grid-cols-12 md:gap-8 lg:p-10">
+                <span className="flex size-16 items-center justify-center rounded-2xl bg-brand-600 font-display text-2xl font-bold text-white md:col-span-2">{String(i + 1).padStart(2, "0")}</span>
                 <div className="md:col-span-5">
-                  <h2 className="font-serif text-3xl sm:text-4xl">{s.title}</h2>
+                  <h2 className="font-display text-3xl sm:text-4xl">{s.title}</h2>
                   <p className="mt-3 max-w-md text-[1.0625rem] leading-relaxed">{s.text}</p>
                 </div>
                 <ul className="grid content-start gap-2.5 text-[15px] md:col-span-5 md:pt-2">
                   {details[i].map((d) => (
                     <li key={d} className="flex gap-3">
-                      <span className="mt-[0.7em] h-px w-4 shrink-0 bg-ink/40" aria-hidden="true" /> {d}
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" /> {d}
                     </li>
                   ))}
                 </ul>
@@ -51,9 +51,9 @@ export default function HowItWorksPage() {
       <section className="section-y bg-paper-2">
         <div className="container-x">
           <SectionHeading eyebrow="Included support" title="What we take care of" />
-          <dl className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
-              <div key={s.title} className="border-t border-ink/15 py-7">
+              <div key={s.title} className="rounded-3xl bg-paper-2 p-7">
                 <dt className="text-lg font-semibold text-ink">{s.title}</dt>
                 <dd className="mt-2 leading-relaxed">{s.text}</dd>
               </div>

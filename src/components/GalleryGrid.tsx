@@ -32,7 +32,7 @@ export default function GalleryGrid({ images }: { images: { src: string; alt: st
             key={img.src}
             type="button"
             onClick={() => setIndex(i)}
-            className="group relative mb-4 block w-full overflow-hidden rounded-[10px] break-inside-avoid"
+            className="group relative mb-4 block w-full overflow-hidden rounded-3xl break-inside-avoid"
             aria-label={`Open photo ${i + 1}`}
           >
             <Image

@@ -24,7 +24,7 @@ export default function FloatingContact() {
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 bg-ink py-3.5 text-sm font-semibold text-white"
+          className="flex items-center justify-center gap-2 bg-whatsapp py-3.5 text-sm font-semibold text-[#063d1d]"
         >
           <WhatsAppIcon className="size-5" /> WhatsApp
         </a>

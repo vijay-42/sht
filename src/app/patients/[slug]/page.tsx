@@ -51,13 +51,13 @@ export default async function RegionPage({ params }: Props) {
             </p>
 
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              <div className="border-t border-ink/15 pt-6">
+              <div className="rounded-3xl bg-paper-2 p-7">
                 <h3 className="text-lg font-semibold">Support for your family</h3>
                 <div className="mt-5 text-muted">
                   <CheckList items={["Arabic-speaking coordinators", "Halal food guidance & prayer facilities", "Family-friendly hotels near hospitals", "Help for accompanying attendants"]} color="leaf" />
                 </div>
               </div>
-              <div className="border-t border-ink/15 pt-6">
+              <div className="rounded-3xl bg-paper-2 p-7">
                 <h3 className="text-lg font-semibold">Before you travel</h3>
                 <div className="mt-5 text-muted">
                   <CheckList
@@ -76,7 +76,7 @@ export default async function RegionPage({ params }: Props) {
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {specialties.slice(0, 6).map((s) => (
                 <Link key={s.slug} href={`/specialties/${s.slug}`} className="card group flex items-center gap-4 p-4 hover:border-brand-300">
-                  <span className="relative size-16 shrink-0 overflow-hidden rounded-[6px]">
+                  <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl">
                     <Image src={s.image} alt="" fill sizes="64px" className="object-cover" />
                   </span>
                   <span className="flex-1">
@@ -103,7 +103,7 @@ export default async function RegionPage({ params }: Props) {
                 ))}
             </div>
 
-            <p className="mt-8 rounded-[6px] bg-paper-2 p-4 text-xs leading-relaxed text-muted">{disclaimer}</p>
+            <p className="mt-8 rounded-2xl bg-paper-2 p-4 text-xs leading-relaxed text-muted">{disclaimer}</p>
           </div>
 
           <aside className="lg:col-span-4">

@@ -41,20 +41,20 @@ export default async function TreatmentPage({ params }: Props) {
             <ol className="mt-6 grid gap-4 sm:grid-cols-2">
               {t.howItWorks.map((h, i) => (
                 <li key={h} className="card flex gap-4 p-5">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-ink/25 font-serif text-sm text-ink">{i + 1}</span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-brand-200 font-display text-sm text-ink">{i + 1}</span>
                   <p className="text-slate-700">{h}</p>
                 </li>
               ))}
             </ol>
 
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-              <div className="rounded-[10px] bg-paper-2 p-7">
+              <div className="rounded-3xl bg-paper-2 p-7">
                 <h3 className="text-lg font-semibold">May be suitable for</h3>
                 <div className="mt-5 text-slate-700">
                   <CheckList items={t.suitableFor} />
                 </div>
               </div>
-              <div className="rounded-[10px] bg-leaf-50 p-7">
+              <div className="rounded-3xl bg-leaf-50 p-7">
                 <h3 className="text-lg font-semibold">Key benefits</h3>
                 <div className="mt-5 text-slate-700">
                   <CheckList items={t.benefits} color="leaf" />
@@ -72,7 +72,7 @@ export default async function TreatmentPage({ params }: Props) {
               </Link>
             )}
 
-            <p className="mt-8 rounded-[6px] bg-paper-2 p-4 text-xs leading-relaxed text-muted">{disclaimer}</p>
+            <p className="mt-8 rounded-2xl bg-paper-2 p-4 text-xs leading-relaxed text-muted">{disclaimer}</p>
           </div>
 
           <aside className="lg:col-span-4">

@@ -1,47 +1,69 @@
 @import "tailwindcss";
 
 /*
-  Design direction: editorial / medical concierge.
-  Warm paper background, deep ink, a serif display face, hairline rules,
-  square-ish corners. Logo colours (blue, heart red, leaf green) used as accents only.
+  Design direction: modern clinical.
+  Bright white, the logo's blue as the lead colour, big rounded panels,
+  bold grotesque display type. Heart red and leaf green from the logo as small accents.
 */
 @theme {
-  --color-brand-50: #eef5fc;
-  --color-brand-100: #d9e8f7;
-  --color-brand-200: #b3d1ef;
-  --color-brand-300: #7fb3e3;
+  --color-brand-50: #eef5fe;
+  --color-brand-100: #dbe9fc;
+  --color-brand-200: #b8d4f8;
+  --color-brand-300: #84b6f0;
+  --color-brand-400: #4f95e3;
   --color-brand-500: #2a7bd3;
-  --color-brand-600: #1f66b8;
-  --color-brand-700: #1a5396;
-  --color-navy-900: #10233d;
-  --color-navy-950: #0a1829;
-  --color-heart-500: #d7262f;
-  --color-heart-600: #b91f27;
-  --color-leaf-50: #f1f6e8;
+  --color-brand-600: #1764c0;
+  --color-brand-700: #124f9c;
+  --color-brand-800: #0f3f7c;
+  --color-navy-900: #0b1b33;
+  --color-navy-950: #071226;
+  --color-heart-500: #e0303a;
+  --color-heart-600: #c0222b;
+  --color-leaf-50: #eff8e6;
+  --color-leaf-100: #dcefc8;
   --color-leaf-500: #7dbb3b;
-  --color-leaf-600: #5a8f24;
+  --color-leaf-600: #5b9323;
+  --color-sun-300: #ffd27a;
   --color-whatsapp: #25d366;
 
-  /* Paper & ink */
-  --color-paper: #f6f3ec;
-  --color-paper-2: #ede8dd;
-  --color-ink: #10233d;
-  --color-muted: #5d6675;
-  --color-line: #ddd6c8;
+  /* Semantic surface tokens (used across all pages) */
+  --color-paper: #ffffff;
+  --color-paper-2: #f2f7fd;
+  --color-ink: #0b1b33;
+  --color-muted: #5a6b82;
+  --color-line: #e2e9f3;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
-  --font-arabic: var(--font-arabic), var(--font-jakarta), sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+  --font-arabic: var(--font-arabic), var(--font-body), sans-serif;
+
+  --radius-panel: 2rem;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
     }
   }
 }
@@ -62,12 +84,15 @@
   }
   h1,
   h2 {
-    @apply font-serif font-normal tracking-[-0.015em];
-    font-optical-sizing: auto;
+    @apply font-display font-semibold tracking-[-0.022em];
   }
   h3,
   h4 {
     @apply tracking-tight;
+  }
+  h1 em,
+  h2 em {
+    font-style: normal;
   }
   p {
     text-wrap: pretty;
@@ -78,70 +103,89 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
   }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
 
 @utility container-x {
-  @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8;
 }
 
 @utility section-y {
-  @apply py-20 sm:py-24 lg:py-32;
+  @apply py-20 sm:py-24 lg:py-28;
 }
 
-/* Small index label used above section titles: "01 — Specialties" */
+/* Rounded colour block inset from the screen edges */
+@utility panel {
+  @apply mx-2 rounded-[var(--radius-panel)] sm:mx-4;
+}
+
 @utility kicker {
-  @apply flex items-center gap-3 text-[13px] font-medium tracking-wide text-muted;
+  @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-[13px] font-semibold text-brand-700;
 }
 
 @utility display {
-  @apply font-serif text-[2.6rem] leading-[1.02] font-normal tracking-[-0.02em] text-ink sm:text-6xl lg:text-[5.25rem];
+  @apply font-display text-[2.75rem] leading-[1] font-semibold tracking-[-0.025em] sm:text-6xl lg:text-[4.6rem];
 }
 
 @utility h-section {
-  @apply font-serif text-[2.1rem] leading-[1.08] font-normal tracking-[-0.015em] text-ink sm:text-5xl;
+  @apply font-display text-[2.15rem] leading-[1.05] font-semibold tracking-[-0.022em] text-ink sm:text-[3.1rem];
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-[6px] px-5 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60;
 }
 
 @utility btn-primary {
-  @apply btn bg-ink text-paper hover:bg-brand-600;
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-brand-700;
 }
 
 @utility btn-blue {
   @apply btn bg-brand-600 text-white hover:bg-brand-700;
 }
 
+@utility btn-white {
+  @apply btn bg-white text-ink hover:bg-brand-50;
+}
+
 @utility btn-whatsapp {
-  @apply btn bg-whatsapp text-[#05341a] hover:bg-[#1fbe5b];
+  @apply btn bg-whatsapp text-[#063d1d] hover:bg-[#20c25d];
 }
 
 @utility btn-outline {
-  @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper;
+  @apply btn border border-ink/15 bg-white text-ink hover:border-brand-600 hover:text-brand-600;
 }
 
 @utility btn-ghost-light {
-  @apply btn border border-white/35 text-white hover:border-white hover:bg-white hover:text-ink;
+  @apply btn border border-white/30 text-white hover:bg-white hover:text-ink;
 }
 
-/* Text link with an animated underline */
 @utility link-u {
-  @apply inline-flex items-center gap-1.5 font-semibold text-ink underline decoration-ink/25 decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink;
+  @apply inline-flex items-center gap-1.5 font-semibold text-brand-600 transition-colors hover:text-brand-800;
 }
 
 @utility card {
-  @apply rounded-[10px] border border-line bg-white;
+  @apply rounded-3xl border border-line bg-white;
 }
 
 @utility input {
-  @apply w-full rounded-[6px] border border-line bg-white px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 transition focus:border-ink focus:ring-0 focus:outline-none;
+  @apply w-full rounded-2xl border border-line bg-paper-2 px-4 py-3.5 text-[15px] text-ink placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 focus:outline-none;
 }
 
 @utility prose-sht {
   @apply text-[1.0625rem] leading-[1.75] text-muted;
   & h2 {
-    @apply mt-12 mb-4 font-serif text-3xl;
+    @apply mt-12 mb-4 font-display text-3xl;
   }
   & h3 {
     @apply mt-8 mb-3 text-xl font-semibold;
@@ -160,10 +204,10 @@
 @layer components {
   select.input {
     appearance: none;
-    padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2310233d' stroke-width='1.5'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230b1b33' stroke-width='1.6'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.85rem center;
+    background-position: right 1rem center;
     background-size: 1.1rem;
   }
 }

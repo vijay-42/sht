@@ -11,7 +11,7 @@ export default function TestimonialTabs({ groups }: { groups: Groups }) {
   const [active, setActive] = useState(keys[0]);
   return (
     <div>
-      <div role="tablist" aria-label="Video categories" className="flex flex-wrap gap-x-8 gap-y-2 border-b border-ink/15">
+      <div role="tablist" aria-label="Video categories" className="mx-auto flex w-fit flex-wrap justify-center gap-1 rounded-full bg-paper-2 p-1.5">
         {keys.map((k) => (
           <button
             key={k}
@@ -19,15 +19,13 @@ export default function TestimonialTabs({ groups }: { groups: Groups }) {
             type="button"
             aria-selected={active === k}
             onClick={() => setActive(k)}
-            className={`-mb-px border-b-2 pb-4 font-serif text-xl transition sm:text-2xl ${
-              active === k ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
-            }`}
+            className={`rounded-full px-5 py-2.5 text-[15px] font-semibold transition ${active === k ? "bg-brand-600 text-white" : "text-ink/70 hover:text-brand-600"}`}
           >
-            {groups[k].label} <span className="ml-1 font-sans text-sm opacity-60">({groups[k].videos.length})</span>
+            {groups[k].label} <span className="ml-1 text-xs opacity-70">({groups[k].videos.length})</span>
           </button>
         ))}
       </div>
-      <div role="tabpanel" className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <div role="tabpanel" className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {groups[active].videos.map((v) => (
           <VideoCard key={v.id} id={v.id} title={v.title} tag={groups[active].label} />
         ))}
