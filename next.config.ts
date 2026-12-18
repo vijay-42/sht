@@ -17,7 +17,6 @@ const nextConfig: NextConfig = {
   // Keep old WordPress URLs working after launch
   async redirects() {
     return [
-      { source: "/services", destination: "/specialties", permanent: true },
       { source: "/hello-world", destination: "/blog", permanent: true },
       { source: "/category/:path*", destination: "/blog", permanent: true },
       { source: "/author/:path*", destination: "/about", permanent: true },

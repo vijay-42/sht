@@ -44,7 +44,7 @@ export default async function PostPage({ params }: Props) {
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <article className="lg:col-span-8">
             <p className="text-sm text-muted">
-              <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.readTime} · SHT Healthcare Team
+              <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.readTime} · SHT Health Care Team
             </p>
             <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl">
               <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />

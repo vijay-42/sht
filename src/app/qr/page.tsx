@@ -20,7 +20,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Card",
-  description: `Call, WhatsApp, email or save the contact of ${site.name} — medical travel coordination in Bengaluru, India.`,
+  description: `Call, WhatsApp, email or save the contact of ${site.name} — medical travel coordination in Bangalore, India.`,
   alternates: { canonical: "/qr" },
 };
 
@@ -32,7 +32,7 @@ export default async function QrCardPage() {
 
   const links: LinkItem[] = [
     { label: "Website", href: "/", icon: Globe },
-    { label: "WhatsApp", href: whatsappLink("Hello SHT Healthcare, how can you help me?"), icon: "whatsapp", external: true, tone: "whatsapp" },
+    { label: "WhatsApp", href: whatsappLink("Hello SHT Health Care, how can you help me?"), icon: "whatsapp", external: true, tone: "whatsapp" },
     { label: "Call", href: site.phoneHref, icon: Phone },
     { label: "Email", href: `mailto:${site.email}`, icon: Mail },
     { label: "Free Consultation", href: "/contact#enquiry", icon: MessageSquareHeart },
@@ -57,15 +57,15 @@ export default async function QrCardPage() {
         {/* Profile */}
         <header className="text-center">
           <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-white shadow-[0_20px_40px_-20px_rgba(11,27,51,0.35)] ring-4 ring-white">
-            <Image src="/images/logo.png" alt="SHT Healthcare Services logo" width={96} height={96} priority className="size-24 object-contain" />
+            <Image src="/images/logo.png" alt="SHT Health Care Services logo" width={96} height={96} priority className="size-24 object-contain" />
           </span>
           <h1 className="mt-5 font-display text-[2rem] leading-tight font-bold text-ink">
-            SHT <span className="text-brand-600">Healthcare</span> Services
+            SHT <span className="text-brand-600">Health Care</span> Services
           </h1>
           <p lang="ar" dir="rtl" className="font-arabic mt-1 text-lg font-medium text-leaf-600">
             {site.nameArabic}
           </p>
-          <p className="mx-auto mt-3 max-w-xs text-[15px] leading-snug text-muted">Medical travel coordination · Bengaluru, India</p>
+          <p className="mx-auto mt-3 max-w-xs text-[15px] leading-snug text-muted">Medical travel coordination · Bangalore, India</p>
 
           {/* Quick actions */}
           <div className="mt-6 grid grid-cols-4 gap-2">

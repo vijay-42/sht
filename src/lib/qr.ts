@@ -27,7 +27,7 @@ export function vCard() {
     `EMAIL;TYPE=WORK:${site.email}`,
     `EMAIL;TYPE=WORK:${site.emailAlt}`,
     `URL:${site.url}`,
-    `ADR;TYPE=WORK:;;;Bengaluru;Karnataka;;India`,
+    `ADR;TYPE=WORK:;;;Bangalore;Karnataka;;India`,
     `NOTE:${site.tagline} WhatsApp: +${site.whatsappNumber}`,
     "END:VCARD",
   ];

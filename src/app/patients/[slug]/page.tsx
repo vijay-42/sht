@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return {};
   return {
     title: `Medical Treatment in India for Patients from ${r.name}`,
-    description: `Planning treatment in India from ${r.name}? SHT Healthcare coordinates hospitals, doctors, medical visa, travel and Arabic-speaking support.`,
+    description: `Planning treatment in India from ${r.name}? SHT Health Care coordinates hospitals, doctors, medical visa, travel and Arabic-speaking support.`,
   };
 }
 
@@ -36,7 +36,7 @@ export default async function RegionPage({ params }: Props) {
       <PageHero
         title={`Medical Treatment in India for Patients from ${r.name}`}
         arabic={`العلاج في الهند للمرضى من ${r.arabic}`}
-        text={`A practical, well-supported route to specialist care in Bengaluru for patients and families from ${from}.`}
+        text={`A practical, well-supported route to specialist care in Bangalore for patients and families from ${from}.`}
         crumbs={[{ label: "Patients" }, { label: r.name }]}
       />
 
@@ -113,7 +113,7 @@ export default async function RegionPage({ params }: Props) {
                 <p className="mt-1 mb-5 text-sm text-muted">Free opinion & estimate.</p>
                 <EnquiryForm compact specialties={specialties.map((s) => s.name)} />
               </div>
-              <a href={whatsappLink(`Hello SHT Healthcare, I am contacting you from ${r.name} about treatment in India.`)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full py-3.5">
+              <a href={whatsappLink(`Hello SHT Health Care, I am contacting you from ${r.name} about treatment in India.`)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full py-3.5">
                 <WhatsAppIcon className="size-5" /> WhatsApp Coordinator
               </a>
             </div>

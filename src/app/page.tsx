@@ -5,7 +5,7 @@ import EnquiryForm from "@/components/EnquiryForm";
 import VideoCard from "@/components/VideoCard";
 import { Icon, WhatsAppIcon } from "@/components/icons";
 import { CTABanner, CheckList, FAQList, Kicker, MoreLink, SectionHeading } from "@/components/ui";
-import { faqs, regions, services, specialties, steps, testimonials, treatments, whyUs } from "@/lib/content";
+import { faqs, services, specialties, steps, testimonials, treatments, welcomeCountries, whyUs } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
 const totalVideos = testimonials.success.videos.length + testimonials.hospital.videos.length + testimonials.treatments.videos.length;
@@ -20,29 +20,31 @@ export default function Home() {
           <div className="pointer-events-none absolute top-1/2 -right-32 -z-10 size-[44rem] -translate-y-1/2 rounded-full bg-brand-100/70" aria-hidden="true" />
           <div className="container-x grid items-center gap-14 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
             <div className="animate-fade-up lg:col-span-6">
-              <Kicker>Medical travel to Bengaluru, India</Kicker>
+              <Kicker>Medical travel to Bangalore, India</Kicker>
               <h1 className="display mt-6">
-                World-class treatment.{" "}
+                Your Health,{" "}
                 <span className="relative inline-block text-brand-600">
-                  Zero stress.
+                  Our Priority.
                   <svg className="absolute -bottom-2 left-0 w-full text-leaf-500" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M2 9C60 3 160 1 298 6" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
                   </svg>
                 </span>
               </h1>
               <p lang="ar" dir="rtl" className="font-arabic mt-7 text-left text-xl font-medium text-ink/70">
-                رعاية طبية عالمية في الهند — نحن معك في كل خطوة
+                صحتك أولويتنا — شريكك الموثوق للعلاج في الهند
               </p>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed">
-                We match you with the right hospital and specialist, then handle your visa, airport pickup, hotel and interpreter —
-                so your family can focus on recovery.
+              <p className="mt-5 max-w-lg text-xl font-semibold text-ink">Your Trusted Partner for Medical Treatment in India.</p>
+              <p className="mt-3 max-w-lg text-lg leading-relaxed">
+                At SHT Health Care Services, we make your medical journey to India simple, comfortable and stress-free. From finding
+                the right hospital and experienced doctors to arranging accommodation, transportation and personal assistance, we
+                provide complete medical travel support for international patients.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a href="#enquiry" className="btn-primary px-7 py-4 text-base">
-                  Get a free estimate <ArrowRight className="size-4" />
+                  Book a Free Consultation <ArrowRight className="size-4" />
                 </a>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-white px-7 py-4 text-base shadow-sm">
-                  <WhatsAppIcon className="size-5 text-[#1a9e4b]" /> WhatsApp us
+                  <WhatsAppIcon className="size-5 text-[#1a9e4b]" /> Contact Us on WhatsApp
                 </a>
               </div>
               <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-ink/70">
@@ -62,7 +64,7 @@ export default function Home() {
               <div className="relative mx-auto aspect-[5/6] max-w-[30rem] overflow-hidden rounded-[2.5rem] border-[10px] border-white shadow-[0_40px_80px_-40px_rgba(11,27,51,0.45)]">
                 <Image
                   src="/images/gallery/g31.jpg"
-                  alt="A patient at discharge, holding flowers, with the SHT Healthcare team"
+                  alt="A patient at discharge, holding flowers, with the SHT Health Care team"
                   fill
                   priority
                   sizes="(min-width: 1024px) 34vw, 90vw"
@@ -76,7 +78,7 @@ export default function Home() {
                     <span className="flex size-6 items-center justify-center rounded-full bg-leaf-100 text-leaf-600">
                       <BadgeCheck className="size-4" />
                     </span>
-                    Real patient · Bengaluru
+                    Real patient · Bangalore
                   </span>
                   <span className="hidden rounded-full bg-ink/85 px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white backdrop-blur sm:inline-block">24/7 support</span>
                 </div>
@@ -126,13 +128,13 @@ export default function Home() {
             <div className="relative isolate flex flex-col gap-8 overflow-hidden rounded-3xl bg-brand-600 p-8 text-white sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-end lg:justify-between lg:p-12">
               <div className="pointer-events-none absolute -top-24 right-1/4 -z-10 size-80 rounded-full border-[56px] border-white/10" aria-hidden="true" />
               <div className="max-w-2xl">
-                <Kicker light>Specialties</Kicker>
-                <h2 className="mt-5 font-display text-4xl leading-[1.05] text-white sm:text-5xl">Nine specialties. One coordinator.</h2>
+                <Kicker light>Medical specialties we support</Kicker>
+                <h2 className="mt-5 font-display text-4xl leading-[1.05] text-white sm:text-5xl">Connecting You With Specialized Medical Care</h2>
                 <p lang="ar" dir="rtl" className="font-arabic mt-3 text-left text-lg text-brand-100">
                   التخصصات الطبية
                 </p>
                 <p className="mt-4 max-w-lg text-white/80">
-                  Tell us your condition — we shortlist established hospitals and experienced specialists in Bengaluru for you.
+                  We assist international patients in coordinating consultations and treatment arrangements across various specialties.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
@@ -140,7 +142,7 @@ export default function Home() {
                   All specialties <ArrowRight className="size-4" />
                 </Link>
                 <a
-                  href={whatsappLink("Hello SHT Healthcare, I'm not sure which specialty I need. Can you help?")}
+                  href={whatsappLink("Hello SHT Health Care, I'm not sure which specialty I need. Can you help?")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-light"
@@ -150,7 +152,7 @@ export default function Home() {
               </div>
             </div>
 
-            {specialties.map((s) => (
+            {specialties.slice(0, 12).map((s) => (
               <Link key={s.slug} href={`/specialties/${s.slug}`} className="group flex items-start gap-4 rounded-3xl border border-line bg-white p-6 transition hover:border-brand-200 hover:bg-brand-50/60">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
                   <Icon name={s.icon} className="size-6" />
@@ -162,8 +164,8 @@ export default function Home() {
                 <ArrowUpRight className="size-5 shrink-0 text-ink/25 transition group-hover:text-brand-600" />
               </Link>
             ))}
-
           </div>
+          <p className="mt-6 text-sm">Note: Treatment recommendations and medical decisions are made by qualified healthcare professionals.</p>
         </div>
       </section>
 
@@ -171,11 +173,10 @@ export default function Home() {
       <section className="section-y bg-paper-2">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="How it works" title="From your first message to the flight home" arabic="رحلتك العلاجية في ٥ خطوات" />
+            <SectionHeading eyebrow="How it works" title="From your first message to the flight home" arabic="رحلتك العلاجية في ٦ خطوات" />
             <MoreLink href="/how-it-works">See the full process</MoreLink>
           </div>
-          <ol className="relative mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <span className="absolute top-[2.4rem] right-[10%] left-[10%] hidden h-0.5 bg-[repeating-linear-gradient(90deg,var(--color-brand-300)_0_8px,transparent_8px_16px)] lg:block" aria-hidden="true" />
+          <ol className="relative mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className={`relative rounded-3xl p-6 ${i === 0 ? "bg-brand-600 text-white" : "bg-white"}`}>
                 <span
@@ -227,10 +228,13 @@ export default function Home() {
         <div className="panel bg-ink text-white">
           <div className="container-x grid gap-14 py-20 lg:grid-cols-12 lg:py-24">
             <div className="lg:col-span-5">
-              <SectionHeading light eyebrow="What we handle" title="Everything except the treatment itself" arabic="خدماتنا الأساسية" />
+              <SectionHeading light eyebrow="Our services" title="Complete medical travel support" arabic="خدماتنا" />
+              <Link href="/services" className="btn-white mt-8">
+                View all services <ArrowRight className="size-4" />
+              </Link>
               <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl">
-                <Image src="/images/gallery/g29.jpg" alt="Patients from Oman with their SHT Healthcare coordinator in Bengaluru" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
-                <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur">Real patients · Bengaluru</span>
+                <Image src="/images/gallery/g29.jpg" alt="Patients from Oman with their SHT Health Care coordinator in Bangalore" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
+                <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur">Real patients · Bangalore</span>
               </div>
             </div>
             <div className="grid content-center gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -249,7 +253,7 @@ export default function Home() {
       </section>
 
       {/* LEADERSHIP */}
-      <section className="section-y">
+      <section className="section-y overflow-x-clip">
         <div className="container-x grid items-center gap-14 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
             <div className="absolute -inset-3 -z-10 rotate-[-3deg] rounded-[2.5rem] bg-leaf-100" aria-hidden="true" />
@@ -258,7 +262,7 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:col-span-7 lg:pl-8">
-            <Kicker>Why families choose us</Kicker>
+            <Kicker>Why choose SHT Health Care Services?</Kicker>
             <h2 className="h-section mt-5">
               Led by people who <span className="text-brand-600">stay with you</span> every step.
             </h2>
@@ -267,16 +271,13 @@ export default function Home() {
               for international patients from the GCC and beyond. He works personally with patients and their families so every step
               is handled with care.
             </p>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2">
               {whyUs.map((w) => (
-                <div key={w.title} className="rounded-2xl bg-paper-2 p-5">
-                  <h3 className="flex items-center gap-2 font-bold">
-                    <BadgeCheck className="size-5 text-leaf-600" /> {w.title}
-                  </h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed">{w.text}</p>
-                </div>
+                <li key={w} className="flex items-start gap-2.5 rounded-2xl bg-paper-2 px-5 py-4 font-semibold text-ink">
+                  <BadgeCheck className="mt-0.5 size-5 shrink-0 text-leaf-600" /> {w}
+                </li>
               ))}
-            </div>
+            </ul>
             <div className="mt-8">
               <MoreLink href="/about">About our team</MoreLink>
             </div>
@@ -301,7 +302,7 @@ export default function Home() {
           <div className="flex w-max animate-marquee gap-4 [animation-duration:60s]">
             {[...marqueePhotos, ...marqueePhotos].map((g, i) => (
               <div key={`${g}-${i}`} className="relative h-56 w-48 shrink-0 overflow-hidden rounded-3xl sm:h-64 sm:w-56">
-                <Image src={`/images/gallery/${g}.jpg`} alt={i < marqueePhotos.length ? "SHT Healthcare team with a patient" : ""} fill sizes="224px" className="object-cover" />
+                <Image src={`/images/gallery/${g}.jpg`} alt={i < marqueePhotos.length ? "SHT Health Care team with a patient" : ""} fill sizes="224px" className="object-cover" />
               </div>
             ))}
           </div>
@@ -342,7 +343,7 @@ export default function Home() {
                   </span>
                   <span>
                     <span className="block text-sm text-white/60">WhatsApp</span>
-                    <span className="font-bold">Send reports instantly</span>
+                    <span className="font-bold">{site.whatsapp}</span>
                   </span>
                 </a>
               </div>
@@ -368,9 +369,10 @@ export default function Home() {
               <WhatsAppIcon className="size-5" /> Ask on WhatsApp
             </a>
             <div className="mt-12">
-              <p className="text-sm font-semibold text-ink">Patients we support</p>
+              <p className="text-sm font-semibold text-ink">Countries we welcome</p>
+              <p className="mt-2 text-[15px]">Our team understands the importance of language, comfort and personalized assistance for international patients.</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {regions.map((r) => (
+                {welcomeCountries.map((r) => (
                   <Link key={r.slug} href={`/patients/${r.slug}`} className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">
                     {r.name}
                   </Link>

@@ -10,7 +10,7 @@ import { Icon, WhatsAppIcon } from "./icons";
 
 type Sub = { label: string; href: string; icon?: string; short?: string };
 
-export default function Header({ specialties, treatments }: { specialties: Sub[]; treatments: Sub[] }) {
+export default function Header({ specialties }: { specialties: Sub[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -35,7 +35,7 @@ export default function Header({ specialties, treatments }: { specialties: Sub[]
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  const subMenus: Record<string, Sub[]> = { "/specialties": specialties, "/treatments": treatments };
+  const subMenus: Record<string, Sub[]> = { "/specialties": specialties };
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -72,7 +72,7 @@ export default function Header({ specialties, treatments }: { specialties: Sub[]
             <Image src="/images/logo.png" alt="" width={52} height={52} priority className="size-[52px] object-contain" />
             <span className="leading-none">
               <span className="block font-display text-[1.3rem] font-bold tracking-[-0.03em] text-ink">
-                SHT <span className="text-brand-600">Healthcare</span>
+                SHT <span className="text-brand-600">Health Care</span>
               </span>
               <span className="mt-1 block text-[11px] font-semibold tracking-[0.14em] text-leaf-600 uppercase">Services · India</span>
             </span>
@@ -82,9 +82,8 @@ export default function Header({ specialties, treatments }: { specialties: Sub[]
           <nav className="relative hidden items-center rounded-full bg-paper-2 p-1 xl:flex" aria-label="Main">
             {mainNav.map((item) => {
               const sub = subMenus[item.href];
-              const mega = item.href === "/specialties";
               return (
-                <div key={item.href} className={`group ${mega ? "static" : "relative"}`}>
+                <div key={item.href} className="group">
                   <Link
                     href={item.href}
                     className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium whitespace-nowrap transition-colors ${
@@ -94,19 +93,7 @@ export default function Header({ specialties, treatments }: { specialties: Sub[]
                     {item.label}
                     {sub && <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" />}
                   </Link>
-                  {sub && mega && <SpecialtiesMega items={sub} />}
-                  {sub && !mega && (
-                    <div className="invisible absolute top-full left-0 w-72 pt-3 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                      <div className="rounded-3xl border border-line bg-white p-2 shadow-[0_24px_50px_-20px_rgba(11,27,51,0.3)]">
-                        {sub.map((s) => (
-                          <Link key={s.href} href={s.href} className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium text-ink/80 hover:bg-brand-50 hover:text-brand-700">
-                            {s.label}
-                            <ArrowRight className="size-3.5 opacity-40" />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  {sub && <SpecialtiesMega items={sub} />}
                 </div>
               );
             })}
@@ -206,7 +193,7 @@ function SpecialtiesMega({ items }: { items: Sub[] }) {
           <div className="pointer-events-none absolute -right-14 -bottom-14 size-44 rounded-full border-[28px] border-white/10" aria-hidden="true" />
           <span className="text-[11px] font-semibold tracking-[0.16em] text-white/70 uppercase">Medical specialties</span>
           <p className="mt-3 font-display text-2xl leading-tight font-semibold">Find the right specialist in India</p>
-          <p className="mt-2 text-sm leading-relaxed text-white/75">Free report review and a written hospital estimate before you travel.</p>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">We coordinate your consultations and treatment arrangements in Bangalore.</p>
           <div className="mt-auto grid gap-2 pt-6">
             <Link href="/specialties" className="btn-white py-2.5 text-sm">
               All specialties <ArrowRight className="size-4" />

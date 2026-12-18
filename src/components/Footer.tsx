@@ -7,7 +7,10 @@ import { WhatsAppIcon } from "./icons";
 
 const company = [
   ["About us", "/about"],
+  ["Our services", "/services"],
+  ["Medical specialties", "/specialties"],
   ["How it works", "/how-it-works"],
+  ["Advanced treatments", "/treatments"],
   ["Patient stories", "/testimonials"],
   ["Gallery", "/gallery"],
   ["Blog", "/blog"],
@@ -24,7 +27,7 @@ export default function Footer() {
             <Image src="/images/logo.png" alt="" width={56} height={56} className="size-14" />
             <span>
               <span className="block font-display text-xl font-bold tracking-[-0.03em] text-ink">
-                SHT <span className="text-brand-600">Healthcare</span>
+                SHT <span className="text-brand-600">Health Care</span>
               </span>
               <span className="font-arabic block text-left text-sm text-muted" lang="ar" dir="rtl">
                 {site.nameArabic}
@@ -32,8 +35,8 @@ export default function Footer() {
             </span>
           </Link>
           <p className="mt-5 max-w-sm leading-relaxed">
-            Medical facilitation for international patients — connecting you with leading hospitals and specialist doctors in
-            Bengaluru, India.
+            Your trusted partner for medical treatment in India — connecting international patients with reputed hospitals and
+            qualified doctors in Bangalore.
           </p>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
             <WhatsAppIcon className="size-5" /> Chat on WhatsApp
@@ -50,8 +53,8 @@ export default function Footer() {
           ))}
         </FooterCol>
 
-        <FooterCol title="Treatments" className="lg:col-span-3">
-          {specialties.slice(0, 6).map((s) => (
+        <FooterCol title="Specialties" className="lg:col-span-3">
+          {specialties.slice(0, 8).map((s) => (
             <li key={s.slug}>
               <Link href={`/specialties/${s.slug}`} className="hover:text-brand-600">
                 {s.name}
@@ -75,8 +78,14 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex gap-3">
+            <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-brand-600" />
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-brand-600">
+              {site.whatsapp}
+            </a>
+          </li>
+          <li className="flex gap-3">
             <Mail className="mt-0.5 size-4 shrink-0 text-brand-600" />
-            <a href={`mailto:${site.email}`} className="break-all hover:text-brand-600">
+            <a href={`mailto:${site.email}`} className="text-sm break-words hover:text-brand-600">
               {site.email}
             </a>
           </li>

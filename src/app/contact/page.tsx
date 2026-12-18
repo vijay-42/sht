@@ -8,20 +8,20 @@ import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact SHT Healthcare Services for a free medical opinion and treatment estimate. Available 24/7 on phone and WhatsApp.",
+  description: "Contact SHT Health Care Services for a free medical opinion and treatment estimate. Available 24/7 on phone and WhatsApp.",
 };
 
 export default function ContactPage() {
   const cards = [
     { icon: Phone, title: "Call us", lines: [site.phone], href: site.phoneHref, note: "Available 24/7" },
-    { icon: WhatsAppIcon, title: "WhatsApp", lines: [site.phone], href: whatsappLink(), note: "Fastest response", external: true },
+    { icon: WhatsAppIcon, title: "WhatsApp", lines: [site.whatsapp], href: whatsappLink(), note: "Fastest response", external: true },
     { icon: Mail, title: "Email", lines: [site.email, site.emailAlt], href: `mailto:${site.email}`, note: "Reply within 24 hours" },
     { icon: MapPin, title: "Location", lines: [site.location], note: site.serving },
   ];
 
   return (
     <>
-      <PageHero title="Get In Touch" arabic="اتصل بنا" text="Tell us about your needs — our care team will respond quickly with the next steps." crumbs={[{ label: "Contact" }]} />
+      <PageHero title="Contact Us" arabic="اتصل بنا" text="Talk to our patient support team on WhatsApp, by email or with the enquiry form." crumbs={[{ label: "Contact Us" }]} />
 
       <section className="section-y">
         <div className="container-x">
@@ -69,7 +69,7 @@ export default function ContactPage() {
                 Fill in the form and a coordinator will contact you on WhatsApp or phone. For the fastest opinion, send your medical reports
                 directly on WhatsApp.
               </p>
-              <a href={whatsappLink("Hello SHT Healthcare, I would like to share my medical reports.")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
+              <a href={whatsappLink("Hello SHT Health Care, I would like to share my medical reports.")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
                 <WhatsAppIcon className="size-5" /> Send reports on WhatsApp
               </a>
               <div className="mt-10 flex items-start gap-4 rounded-3xl bg-paper-2 p-6">
@@ -81,8 +81,8 @@ export default function ContactPage() {
               </div>
               <div className="mt-6 overflow-hidden rounded-3xl border border-line">
                 <iframe
-                  title="Bengaluru map"
-                  src="https://www.google.com/maps?q=Bengaluru,Karnataka,India&output=embed"
+                  title="Bangalore map"
+                  src="https://www.google.com/maps?q=Bangalore,Karnataka,India&output=embed"
                   className="h-64 w-full"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

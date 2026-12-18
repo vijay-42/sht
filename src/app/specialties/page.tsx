@@ -8,22 +8,22 @@ import { specialties, treatments } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Medical Specialties",
-  description: "Neurology, orthopaedics, IVF, kidney, oncology, cardiology, gastroenterology, urology and cosmetic surgery in India — coordinated for international patients.",
+  description: "Cardiology, orthopedics, nephrology, urology, neurology, oncology, gastroenterology, hepatology, dental, spine, fertility and health checkups in India, coordinated for international patients.",
 };
 
 export default function SpecialtiesPage() {
   return (
     <>
       <PageHero
-        title="Comprehensive Solutions"
-        arabic="حلول رعاية صحية متكاملة"
-        text="Explore the specialties and advanced technologies we coordinate for international patients."
-        crumbs={[{ label: "Specialties" }]}
+        title="Medical Specialties We Support"
+        arabic="التخصصات الطبية"
+        text="We assist international patients in coordinating consultations and treatment arrangements across various specialties."
+        crumbs={[{ label: "Medical Specialties" }]}
       />
 
       <section className="section-y">
         <div className="container-x">
-          <SectionHeading index="01" eyebrow="Medical specialties" title="Choose your area of care" arabic="التخصصات الطبية" />
+          <SectionHeading index="01" eyebrow="Medical specialties" title="Connecting You With Specialized Medical Care" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {specialties.map((s, i) => (
               <Link
@@ -51,6 +51,7 @@ export default function SpecialtiesPage() {
               </Link>
             ))}
           </div>
+          <p className="mt-10 text-sm">Note: Treatment recommendations and medical decisions are made by qualified healthcare professionals.</p>
         </div>
       </section>
 

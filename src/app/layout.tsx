@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import ChromeGate from "@/components/ChromeGate";
 import { site } from "@/lib/site";
-import { specialties, treatments } from "@/lib/content";
+import { specialties } from "@/lib/content";
 
 const body = Figtree({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const display = Bricolage_Grotesque({ variable: "--font-display-face", subsets: ["latin"], axes: ["opsz", "wdth"], display: "swap" });
@@ -54,7 +54,7 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
   areaServed: ["SA", "AE", "OM", "KW", "QA", "BH", "Africa"],
   openingHours: "Mo-Su 00:00-23:59",
-  medicalSpecialty: ["Cardiovascular", "Neurologic", "Oncologic", "Orthopedic", "Urologic", "Gastroenterologic", "PlasticSurgery"],
+  medicalSpecialty: ["Cardiovascular", "Neurologic", "Oncologic", "Orthopedic", "Urologic", "Gastroenterologic", "PlasticSurgery", "Renal", "Dentistry", "Gynecologic"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -66,10 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ChromeGate>
-          <Header
-          specialties={specialties.map((s) => ({ label: s.name, href: `/specialties/${s.slug}`, icon: s.icon, short: s.short }))}
-          treatments={treatments.map((t) => ({ label: t.name, href: `/treatments/${t.slug}` }))}
-          />
+          <Header specialties={specialties.map((s) => ({ label: s.name, href: `/specialties/${s.slug}`, icon: s.icon, short: s.short }))} />
         </ChromeGate>
         <main id="main" className="flex-1">
           {children}

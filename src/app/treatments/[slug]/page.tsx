@@ -82,7 +82,7 @@ export default async function TreatmentPage({ params }: Props) {
                 <p className="mt-1 mb-5 text-sm text-muted">Free specialist review of your reports.</p>
                 <EnquiryForm compact specialties={[...treatments.map((x) => x.name), ...specialties.map((x) => x.name)]} defaultSpecialty={t.name} />
               </div>
-              <a href={whatsappLink(`Hello SHT Healthcare, I'd like to know more about ${t.name}.`)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full py-3.5">
+              <a href={whatsappLink(`Hello SHT Health Care, I'd like to know more about ${t.name}.`)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full py-3.5">
                 <WhatsAppIcon className="size-5" /> Ask on WhatsApp
               </a>
             </div>

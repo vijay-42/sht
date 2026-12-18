@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, FileSearch, Headset, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, CalendarClock, CheckCircle2, ChevronRight, FileSearch, Headset, Languages, ShieldCheck, Stethoscope } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Icon, WhatsAppIcon } from "@/components/icons";
 import { FAQList } from "@/components/ui";
@@ -11,8 +11,9 @@ import { site, whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// "Kidney Treatment" → "Kidney Treatment in India", "Neurology & Rehab" → "Neurology & Rehab Treatment in India"
-const pageTitle = (name: string) => (/treatment$/i.test(name) ? `${name} in India` : `${name} Treatment in India`);
+// Names like "Dental Care" or "Spine Treatment" already say it; plain ones ("Cardiology") get "Treatment" added.
+const treatmentName = (name: string) => (/(treatment|care|healthcare|checkups)$/i.test(name) ? name : `${name} Treatment`);
+const pageTitle = (name: string) => `${treatmentName(name)} in India`;
 
 export function generateStaticParams() {
   return specialties.map((s) => ({ slug: s.slug }));
@@ -53,17 +54,17 @@ export default async function SpecialtyPage({ params }: Props) {
   const s = specialties.find((x) => x.slug === slug);
   if (!s) notFound();
   const others = specialties.filter((x) => x.slug !== s.slug);
-  const waMsg = `Hello SHT Healthcare, I need information about ${s.name} treatment in India.`;
+  const waMsg = `Hello SHT Health Care, I need information about ${pageTitle(s.name)}.`;
 
   const pageFaqs = [
-    { q: `How long will I need to stay in India for ${s.name.toLowerCase()} treatment?`, a: `Typically ${s.stay}. Your doctor confirms the exact plan after reviewing your reports, and we arrange accommodation for the full stay.` },
+    { q: `How long will I need to stay in India for ${treatmentName(s.name).toLowerCase()}?`, a: `Typical stay: ${s.stay}. Your doctor confirms the exact plan after reviewing your reports, and we arrange accommodation for the full stay.` },
     ...faqs,
   ];
 
   const heroPoints = [
-    { icon: FileSearch, title: "Free", text: "Report review" },
-    { icon: ClipboardList, title: "~48 hrs", text: "Written estimate" },
-    { icon: Headset, title: "24/7", text: "Arabic support" },
+    { icon: FileSearch, title: "Free", text: "Consultation" },
+    { icon: Languages, title: "Arabic", text: "Language support" },
+    { icon: Headset, title: "24/7", text: "Patient support" },
   ];
 
   return (
@@ -142,7 +143,7 @@ export default async function SpecialtyPage({ params }: Props) {
       {/* ─── Treatments & procedures cards ─── */}
       <section className="section-y">
         <div className="container-x">
-          <SectionHead eyebrow="Treatments we coordinate" title={`${s.name} services in India`} text={s.short} />
+          <SectionHead eyebrow="Treatments we coordinate" title={`${treatmentName(s.name)} options`} text={s.short} />
           <div className={`mt-14 grid gap-6 sm:grid-cols-2 ${s.procedures.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {s.procedures.map((p, i) => (
               <div
@@ -209,17 +210,16 @@ export default async function SpecialtyPage({ params }: Props) {
       {/* ─── Why India / why us ─── */}
       <section className="section-y">
         <div className="container-x">
-          <SectionHead eyebrow="Why patients choose us" title={`Why choose India for ${s.name.toLowerCase()}`} />
+          <SectionHead eyebrow="Why patients choose us" title="Why choose SHT Health Care Services?" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {whyUs.map((w, i) => (
+            {whyUs.map((w) => (
               <div
-                key={w.title}
-                className="group relative overflow-hidden rounded-3xl border border-brand-500/10 bg-white p-6 shadow-[0_16px_40px_-12px_rgba(8,48,92,0.12)] transition hover:-translate-y-1.5"
+                key={w}
+                className="group relative flex items-start gap-3 overflow-hidden rounded-3xl border border-brand-500/10 bg-white p-6 shadow-[0_16px_40px_-12px_rgba(8,48,92,0.12)] transition hover:-translate-y-1.5"
               >
                 <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-brand-600 to-leaf-600 transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
-                <span className="flex size-12 items-center justify-center rounded-full bg-brand-50 font-display text-lg font-semibold text-brand-600">{i + 1}</span>
-                <h3 className="mt-5 text-lg font-bold">{w.title}</h3>
-                <p className="mt-2 text-[15px]">{w.text}</p>
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-leaf-600" />
+                <h3 className="font-bold">{w}</h3>
               </div>
             ))}
           </div>
@@ -229,8 +229,8 @@ export default async function SpecialtyPage({ params }: Props) {
       {/* ─── Journey steps ─── */}
       <section className="section-y bg-linear-to-br from-brand-50 to-white">
         <div className="container-x">
-          <SectionHead eyebrow="Simple • Safe • Personalised" title={`Your ${s.name.toLowerCase()} journey, step by step`} />
-          <ol className="mt-16 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+          <SectionHead eyebrow="Simple • Safe • Personalised" title="How it works, step by step" />
+          <ol className="mt-16 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((st, i) => (
               <li key={st.title} className="relative rounded-3xl bg-white px-5 pt-11 pb-6 text-center shadow-[0_12px_35px_-10px_rgba(18,79,156,0.2)] transition hover:-translate-y-2">
                 <span className="absolute -top-6 left-1/2 flex size-12 -translate-x-1/2 items-center justify-center rounded-full bg-linear-to-br from-brand-600 to-leaf-600 font-display text-lg font-semibold text-white ring-6 ring-brand-50">
@@ -248,7 +248,7 @@ export default async function SpecialtyPage({ params }: Props) {
       <section className="section-y">
         <div className="container-x">
           <SectionHead eyebrow="International patient support" title="Built for families travelling from abroad" />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2">
             {services.map((sv) => (
               <div key={sv.title} className="group relative flex gap-4 overflow-hidden rounded-3xl border border-brand-500/10 bg-white p-6 shadow-[0_16px_40px_-12px_rgba(8,48,92,0.12)] transition hover:-translate-y-1.5">
                 <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-brand-600 to-leaf-600 transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
@@ -271,7 +271,7 @@ export default async function SpecialtyPage({ params }: Props) {
           <div className="lg:col-span-4">
             <Eyebrow>Everything you need to know</Eyebrow>
             <h2 className="mt-4 h-section">Frequently asked questions</h2>
-            <p className="mt-4">Can&apos;t find your answer? Our coordinators reply on WhatsApp, usually within an hour.</p>
+            <p className="mt-4">Can&apos;t find your answer? Our patient support team is available 24/7 on WhatsApp.</p>
             <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6">
               <WhatsAppIcon className="size-5" /> Ask on WhatsApp
             </a>
@@ -306,14 +306,16 @@ export default async function SpecialtyPage({ params }: Props) {
           <div className="pointer-events-none absolute -top-32 -right-32 -z-10 size-[28rem] rounded-full border-[60px] border-white/10" aria-hidden="true" />
           <div className="container-x flex flex-col items-center py-16 text-center sm:py-20">
             <h2 className="max-w-3xl font-display text-[2.1rem] leading-[1.08] text-white sm:text-5xl">
-              Ready to start your {s.name.toLowerCase()} journey in India?
+              Your Health Journey Starts Here.
             </h2>
-            <p className="mt-4 max-w-xl text-lg text-white/80">Contact us today for a free consultation and a personalised treatment plan.</p>
+            <p className="mt-4 max-w-xl text-lg text-white/80">Looking for medical treatment in India? Let SHT Health Care Services help coordinate your journey with personalized support at every step.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href="#enquiry" className="btn-white">
                 Book free consultation <ArrowRight className="size-4" />
               </a>
-              <a href={site.phoneHref} className="btn-ghost-light">Call {site.phone}</a>
+              <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+                <WhatsAppIcon className="size-5" /> {site.whatsapp}
+              </a>
             </div>
           </div>
         </div>

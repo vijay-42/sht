@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 
 /** Shows the YouTube thumbnail and only loads the player when clicked (fast pages). */
-export default function VideoCard({ id, title, tag = "SHT Healthcare" }: { id: string; title: string; tag?: string }) {
+export default function VideoCard({ id, title, tag = "SHT Health Care" }: { id: string; title: string; tag?: string }) {
   const [playing, setPlaying] = useState(false);
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:shadow-[0_30px_60px_-30px_rgba(11,27,51,0.3)]">

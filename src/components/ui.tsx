@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, ChevronRight, Phone, Plus } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Mail, Plus } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
@@ -115,8 +115,8 @@ export function PageHero({
 }
 
 export function CTABanner({
-  title = "Send your reports today. Get a free plan and estimate.",
-  text = "A coordinator reviews your case with a specialist and replies with a treatment plan and a written cost estimate — no obligation.",
+  title = "Your Health Journey Starts Here.",
+  text = "Looking for medical treatment in India? Let SHT Health Care Services help coordinate your journey with personalized support at every step.",
 }: {
   title?: string;
   text?: string;
@@ -130,12 +130,13 @@ export function CTABanner({
             <h2 className="font-display text-4xl leading-[1.04] text-white sm:text-5xl">{title}</h2>
             <p className="mt-5 max-w-xl text-lg text-white/70">{text}</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch">
+          <div className="flex flex-col gap-3 lg:col-span-5">
+            <p className="font-semibold text-white">Talk to Our Patient Support Team</p>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp py-4 text-base">
-              <WhatsAppIcon className="size-5" /> Send reports on WhatsApp
+              <WhatsAppIcon className="size-5" /> WhatsApp: {site.whatsapp}
             </a>
-            <a href={site.phoneHref} className="btn-ghost-light py-4 text-base">
-              <Phone className="size-4" /> {site.phone}
+            <a href={`mailto:${site.email}`} className="btn-ghost-light px-4 py-4 text-base">
+              <Mail className="size-4 shrink-0" /> <span className="break-all">{site.email}</span>
             </a>
           </div>
         </div>

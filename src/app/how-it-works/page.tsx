@@ -4,15 +4,16 @@ import { faqs, services, steps } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "How It Works",
-  description: "From sharing your reports to recovery at home — the 5-step medical travel process with SHT Healthcare Services.",
+  description: "From first contact to follow-up — the 6-step patient journey with SHT Health Care Services.",
 };
 
 const details = [
   ["Medical reports & scans", "Current prescriptions", "Your questions and preferences"],
-  ["Specialist opinion on your case", "Written estimate from the hospital", "Suggested travel dates"],
-  ["Medical invitation letter", "e-Medical & attendant visa guidance", "Flight timing, airport pickup & hotel"],
-  ["Coordinator at admission", "Interpreter during consultations", "Daily updates for your family"],
-  ["Discharge summary & medicines", "Online or in-person follow-ups", "Help with ongoing questions"],
+  ["Suitable hospitals for your needs", "Doctor consultation", "Treatment options"],
+  ["Hotel or serviced apartment", "Airport pickup & drop", "Transport within the city"],
+  ["Doctor appointments", "Arabic translation", "Help with documentation"],
+  ["24/7 patient support", "Local transportation", "Help for accompanying family"],
+  ["Follow-up appointments", "Communication with your doctors", "Help with ongoing questions"],
 ];
 
 export default function HowItWorksPage() {
@@ -50,10 +51,10 @@ export default function HowItWorksPage() {
 
       <section className="section-y bg-paper-2">
         <div className="container-x">
-          <SectionHeading eyebrow="Included support" title="What we take care of" />
-          <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading eyebrow="Included support" title="Our services" />
+          <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
-              <div key={s.title} className="rounded-3xl bg-paper-2 p-7">
+              <div key={s.title} className="rounded-3xl bg-white p-7">
                 <dt className="text-lg font-semibold text-ink">{s.title}</dt>
                 <dd className="mt-2 leading-relaxed">{s.text}</dd>
               </div>

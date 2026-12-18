@@ -1,40 +1,46 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BadgeCheck } from "lucide-react";
 import { CTABanner, PageHero, SectionHeading, CheckList } from "@/components/ui";
 import { whyUs } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "SHT Healthcare Services is a medical facilitation provider bridging international patients and world-class healthcare in India — language, logistics and clinical coordination.",
+    "SHT Health Care Services is a medical tourism and patient assistance company based in Bangalore, India, connecting international patients with reputed hospitals and qualified doctors.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="About SHT Healthcare"
-        arabic="حول خدماتنا الصحية"
-        text="Bridging the gap between international patients and world-class healthcare in India."
-        crumbs={[{ label: "About" }]}
+        title="About Us"
+        arabic="من نحن"
+        text="Your Trusted Medical Travel Assistance Partner in India"
+        crumbs={[{ label: "About Us" }]}
       />
 
       <section className="section-y">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionHeading eyebrow="Who we are" title="A stress-free healing journey, start to finish" />
+            <SectionHeading eyebrow="Who we are" title="Medical tourism and patient assistance in Bangalore" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
               <p>
-                SHT Healthcare Services is a medical facilitation provider for patients from the GCC, Africa and beyond. We handle the
-                language, logistics and clinical coordination so you and your family can focus on recovery.
+                SHT Health Care Services is a medical tourism and patient assistance company based in Bangalore, India. We help
+                international patients access healthcare by connecting them with reputed hospitals, qualified doctors and specialized
+                medical facilities.
               </p>
               <p>
-                Alongside conventional specialties, we provide access to advanced options such as <strong className="text-navy-900">DRX9000® spinal care</strong>,{" "}
-                <strong className="text-navy-900">CARDIOSPEC ESMR™ cardiac therapy</strong> and <strong className="text-navy-900">regenerative medicine</strong>.
+                We understand that travelling to another country for medical treatment can be challenging. That is why our dedicated
+                team supports patients and their families throughout their journey.
+              </p>
+              <p>
+                From medical appointments and hospital coordination to accommodation, airport transfers, Arabic translation and
+                personal assistance, we aim to make every patient&apos;s experience comfortable and convenient.
               </p>
             </div>
             <div className="mt-8">
-              <CheckList items={["Arabic & English coordination", "Written hospital estimates before travel", "Visa, airport, hotel & interpreter support", "Follow-up after you return home"]} />
+              <CheckList items={["Medical appointments and hospital coordination", "Accommodation and airport transfers", "Arabic translation", "Personal assistance"]} />
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
@@ -49,7 +55,7 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-4 md:grid-cols-3">
             {[
               ["Global access", "Connecting patients from the GCC and beyond with leading hospitals and specialist doctors in India."],
-              ["End-to-end support", "From visa assistance and airport transfers to 24/7 bedside support during your stay."],
+              ["End-to-end support", "From airport transfers and accommodation to 24/7 patient support during your stay."],
               ["Advanced technology", "Access to non-invasive technologies and regenerative healing protocols where clinically appropriate."],
             ].map(([t, d], i) => (
               <div key={t} className="rounded-3xl bg-paper-2 p-7">
@@ -65,7 +71,7 @@ export default function AboutPage() {
       <section className="section-y">
         <div className="container-x grid gap-14 md:grid-cols-2 md:gap-16">
           {[
-            ["Our mission", "To give every international patient a comprehensive, stress-free healing journey — with absolute professionalism and care."],
+            ["Our mission", "To make healthcare in India more accessible through personalized support and reliable coordination."],
             ["Our vision", "To be the most trusted bridge between patients across the GCC and Africa and quality healthcare in India."],
           ].map(([t, d]) => (
             <div key={t}>
@@ -96,14 +102,14 @@ export default function AboutPage() {
               patients and their families to make sure every step — from the first consultation to the journey home — is handled with
               care.
             </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <h3 className="mt-10 text-xl font-semibold">Why choose SHT Health Care Services?</h3>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {whyUs.map((w) => (
-                <div key={w.title} className="rounded-3xl bg-paper-2 p-7">
-                  <h3 className="font-semibold">{w.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{w.text}</p>
-                </div>
+                <li key={w} className="flex items-start gap-2.5 rounded-2xl bg-white px-5 py-4 font-medium text-ink">
+                  <BadgeCheck className="mt-0.5 size-5 shrink-0 text-leaf-600" /> {w}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

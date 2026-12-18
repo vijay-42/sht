@@ -7,7 +7,7 @@ export type Specialty = {
   arabic: string;
   short: string;
   image: string;
-  icon: "brain" | "bone" | "baby" | "droplets" | "ribbon" | "heart" | "stomach" | "kidney" | "sparkles";
+  icon: "brain" | "bone" | "baby" | "droplets" | "ribbon" | "heart" | "stomach" | "kidney" | "sparkles" | "liver" | "dental" | "checkup" | "spine";
   overview: string;
   conditions: string[];
   procedures: string[];
@@ -16,75 +16,10 @@ export type Specialty = {
 
 export const specialties: Specialty[] = [
   {
-    slug: "neurology",
-    name: "Neurology & Rehab",
-    arabic: "طب الأعصاب وإعادة التأهيل",
-    short: "Brain, spine and nerve care with structured rehabilitation.",
-    image: "/images/neurology.jpg",
-    icon: "brain",
-    overview:
-      "We connect you with experienced neurologists, neurosurgeons and rehabilitation teams for conditions of the brain, spine and nervous system — from diagnosis through recovery and physiotherapy.",
-    conditions: ["Stroke recovery", "Epilepsy", "Parkinson's disease", "Spinal cord injury", "Brain and spine tumours", "Chronic headache and migraine"],
-    procedures: ["Neurological evaluation & imaging", "Minimally invasive spine surgery", "Brain tumour surgery", "Deep brain stimulation (DBS)", "Post-stroke rehabilitation programmes"],
-    stay: "1–6 weeks depending on treatment and rehab plan",
-  },
-  {
-    slug: "orthopaedics",
-    name: "Orthopaedic & Bone",
-    arabic: "جراحة العظام والمفاصل",
-    short: "Joint replacement, sports injuries and spine care.",
-    image: "/images/orthopaedics.png",
-    icon: "bone",
-    overview:
-      "From knee and hip replacement to arthroscopy and spine care, we coordinate with orthopaedic surgeons who perform these procedures routinely, and plan your physiotherapy before you fly home.",
-    conditions: ["Knee and hip arthritis", "Sports and ligament injuries", "Slipped or herniated disc", "Fractures and deformities", "Shoulder problems"],
-    procedures: ["Total knee replacement", "Total hip replacement", "Arthroscopic (keyhole) surgery", "ACL reconstruction", "Spine surgery", "Non-surgical spinal decompression (DRX9000)"],
-    stay: "2–4 weeks including initial physiotherapy",
-  },
-  {
-    slug: "infertility",
-    name: "Infertility & Gynae",
-    arabic: "علاج العقم وأمراض النساء",
-    short: "IVF, fertility assessment and women's health.",
-    image: "/images/infertility.jpg",
-    icon: "baby",
-    overview:
-      "Discreet, compassionate fertility and gynaecology care. We arrange consultations with fertility specialists and gynaecologists and help you plan each cycle around your travel.",
-    conditions: ["Male and female infertility", "PCOS", "Endometriosis", "Uterine fibroids", "Recurrent pregnancy loss"],
-    procedures: ["IVF / ICSI", "IUI", "Fertility assessment", "Laparoscopic gynaecological surgery", "Hysterectomy"],
-    stay: "2–6 weeks depending on cycle",
-  },
-  {
-    slug: "kidney",
-    name: "Kidney Treatment",
-    arabic: "علاج الكلى",
-    short: "Nephrology, dialysis and kidney transplant support.",
-    image: "/images/kidney.png",
-    icon: "droplets",
-    overview:
-      "We coordinate nephrology consultations, dialysis while you travel and evaluation for kidney transplant at accredited centres — including help with the documentation transplant programmes require.",
-    conditions: ["Chronic kidney disease", "Kidney failure", "Glomerulonephritis", "Polycystic kidney disease"],
-    procedures: ["Nephrology consultation", "Haemodialysis", "Kidney transplant evaluation", "Living-donor kidney transplant (as per Indian law)"],
-    stay: "1–8 weeks depending on treatment",
-  },
-  {
-    slug: "oncology",
-    name: "Oncology (Cancer)",
-    arabic: "علاج الأورام",
-    short: "Diagnosis, surgery, chemotherapy and radiation therapy.",
-    image: "/images/oncology.jpg",
-    icon: "ribbon",
-    overview:
-      "Cancer care needs speed and clarity. We help you get specialist opinions quickly, understand your treatment plan and costs, and stay supported through every cycle of therapy.",
-    conditions: ["Breast cancer", "Head and neck cancer", "Blood cancers", "Lung cancer", "Gastrointestinal cancers", "Gynaecological cancers"],
-    procedures: ["Second opinion & tumour board review", "Surgical oncology", "Chemotherapy & immunotherapy", "Radiation therapy", "PET-CT and advanced diagnostics"],
-    stay: "Varies by treatment plan",
-  },
-  {
     slug: "cardiology",
-    name: "Cardiology (Heart)",
+    name: "Cardiology",
     arabic: "أمراض القلب",
-    short: "Heart check-ups, angioplasty, bypass and valve surgery.",
+    short: "Heart care: check-ups, angioplasty, bypass and valve surgery.",
     image: "/images/cardiology.png",
     icon: "heart",
     overview:
@@ -94,10 +29,75 @@ export const specialties: Specialty[] = [
     stay: "1–3 weeks depending on procedure",
   },
   {
+    slug: "orthopaedics",
+    name: "Orthopedics",
+    arabic: "جراحة العظام والمفاصل",
+    short: "Bone and joint care: joint replacement and sports injuries.",
+    image: "/images/orthopaedics.png",
+    icon: "bone",
+    overview:
+      "From knee and hip replacement to arthroscopy and spine care, we coordinate with orthopaedic surgeons who perform these procedures routinely, and plan your physiotherapy before you fly home.",
+    conditions: ["Knee and hip arthritis", "Sports and ligament injuries", "Slipped or herniated disc", "Fractures and deformities", "Shoulder problems"],
+    procedures: ["Total knee replacement", "Total hip replacement", "Arthroscopic (keyhole) surgery", "ACL reconstruction", "Spine surgery", "Non-surgical spinal decompression (DRX9000)"],
+    stay: "2–4 weeks including initial physiotherapy",
+  },
+  {
+    slug: "kidney",
+    name: "Nephrology",
+    arabic: "علاج الكلى",
+    short: "Kidney care, dialysis and kidney transplant support.",
+    image: "/images/kidney.png",
+    icon: "droplets",
+    overview:
+      "We coordinate nephrology consultations, dialysis while you travel and evaluation for kidney transplant at accredited centres — including help with the documentation transplant programmes require.",
+    conditions: ["Chronic kidney disease", "Kidney failure", "Glomerulonephritis", "Polycystic kidney disease"],
+    procedures: ["Nephrology consultation", "Haemodialysis", "Kidney transplant evaluation", "Living-donor kidney transplant (as per Indian law)"],
+    stay: "1–8 weeks depending on treatment",
+  },
+  {
+    slug: "urology",
+    name: "Urology",
+    arabic: "المسالك البولية",
+    short: "Urinary system care: kidney stones, prostate and urological surgery.",
+    image: "/images/urology.jpg",
+    icon: "kidney",
+    overview:
+      "Minimally invasive treatment for kidney stones, prostate conditions and other urological problems, with short hospital stays and quick recovery.",
+    conditions: ["Kidney and ureteric stones", "Enlarged prostate (BPH)", "Urinary incontinence", "Prostate and bladder cancer"],
+    procedures: ["Laser stone removal (RIRS / URS)", "PCNL", "Shock-wave lithotripsy (ESWL)", "TURP / HoLEP for prostate", "Robotic urological surgery"],
+    stay: "3–10 days",
+  },
+  {
+    slug: "neurology",
+    name: "Neurology",
+    arabic: "طب الأعصاب وإعادة التأهيل",
+    short: "Brain and nerve care, with structured rehabilitation.",
+    image: "/images/neurology.jpg",
+    icon: "brain",
+    overview:
+      "We connect you with experienced neurologists, neurosurgeons and rehabilitation teams for conditions of the brain, spine and nervous system — from diagnosis through recovery and physiotherapy.",
+    conditions: ["Stroke recovery", "Epilepsy", "Parkinson's disease", "Spinal cord injury", "Brain and spine tumours", "Chronic headache and migraine"],
+    procedures: ["Neurological evaluation & imaging", "Minimally invasive spine surgery", "Brain tumour surgery", "Deep brain stimulation (DBS)", "Post-stroke rehabilitation programmes"],
+    stay: "1–6 weeks depending on treatment and rehab plan",
+  },
+  {
+    slug: "oncology",
+    name: "Oncology",
+    arabic: "علاج الأورام",
+    short: "Cancer care: diagnosis, surgery, chemotherapy and radiation therapy.",
+    image: "/images/oncology.jpg",
+    icon: "ribbon",
+    overview:
+      "Cancer care needs speed and clarity. We help you get specialist opinions quickly, understand your treatment plan and costs, and stay supported through every cycle of therapy.",
+    conditions: ["Breast cancer", "Head and neck cancer", "Blood cancers", "Lung cancer", "Gastrointestinal cancers", "Gynaecological cancers"],
+    procedures: ["Second opinion & tumour board review", "Surgical oncology", "Chemotherapy & immunotherapy", "Radiation therapy", "PET-CT and advanced diagnostics"],
+    stay: "Varies by treatment plan",
+  },
+  {
     slug: "gastroenterology",
     name: "Gastroenterology",
     arabic: "أمراض الجهاز الهضمي",
-    short: "Digestive, liver and endoscopic care.",
+    short: "Digestive system care and endoscopy.",
     image: "/images/gastro.jpg",
     icon: "stomach",
     overview:
@@ -107,17 +107,69 @@ export const specialties: Specialty[] = [
     stay: "3 days – 3 weeks",
   },
   {
-    slug: "urology",
-    name: "Urology & Stone",
-    arabic: "المسالك البولية والحصى",
-    short: "Kidney stones, prostate and urological surgery.",
-    image: "/images/urology.jpg",
-    icon: "kidney",
+    slug: "hepatology",
+    name: "Hepatology",
+    arabic: "أمراض الكبد",
+    short: "Liver care: specialist consultation, diagnosis and treatment planning.",
+    image: "/images/gastro.jpg",
+    icon: "liver",
     overview:
-      "Minimally invasive treatment for kidney stones, prostate conditions and other urological problems, with short hospital stays and quick recovery.",
-    conditions: ["Kidney and ureteric stones", "Enlarged prostate (BPH)", "Urinary incontinence", "Prostate and bladder cancer"],
-    procedures: ["Laser stone removal (RIRS / URS)", "PCNL", "Shock-wave lithotripsy (ESWL)", "TURP / HoLEP for prostate", "Robotic urological surgery"],
-    stay: "3–10 days",
+      "We help you consult liver specialists in Bangalore and coordinate the tests, appointments and hospital visits your doctor recommends.",
+    conditions: ["Fatty liver disease", "Hepatitis", "Cirrhosis", "Liver tumours"],
+    procedures: ["Hepatology consultation", "Liver function tests & imaging", "Ongoing liver disease management", "Liver transplant evaluation"],
+    stay: "Varies by treatment plan",
+  },
+  {
+    slug: "dental",
+    name: "Dental Care",
+    arabic: "العناية بالأسنان",
+    short: "Dental consultation, restorative and cosmetic dentistry.",
+    image: "/images/lobby.jpg",
+    icon: "dental",
+    overview:
+      "We arrange appointments with qualified dentists and help you plan dental visits around your travel, whether you come for dental care alone or alongside another treatment.",
+    conditions: ["Missing teeth", "Tooth decay and damage", "Gum disease", "Misaligned teeth"],
+    procedures: ["Dental check-up & cleaning", "Dental implants", "Crowns & bridges", "Root canal treatment", "Teeth straightening", "Teeth whitening"],
+    stay: "Varies by treatment plan",
+  },
+  {
+    slug: "health-checkups",
+    name: "General & Preventive Health Checkups",
+    arabic: "الفحوصات الصحية العامة والوقائية",
+    short: "Routine and preventive checkups for you and your family.",
+    image: "/images/lobby.jpg",
+    icon: "checkup",
+    overview:
+      "We book general and preventive health checkups for patients and accompanying family members, and help arrange specialist consultations if your results need follow-up.",
+    conditions: ["Routine health review", "Family history of illness", "Diabetes and blood pressure checks", "Review before planned treatment"],
+    procedures: ["General physician consultation", "Blood and urine tests", "Heart health screening", "Imaging, if advised by the doctor"],
+    stay: "Varies by treatment plan",
+  },
+  {
+    slug: "spine",
+    name: "Spine Treatment",
+    arabic: "علاج العمود الفقري",
+    short: "Back, neck and spine care, surgical and non-surgical.",
+    image: "/images/drx9000.png",
+    icon: "spine",
+    overview:
+      "We coordinate consultations with spine specialists who review your scans and advise on suitable options, from physiotherapy and non-surgical decompression to surgery where it is needed.",
+    conditions: ["Slipped or herniated disc", "Sciatica", "Chronic back and neck pain", "Spinal stenosis"],
+    procedures: ["Spine specialist consultation", "MRI and scan review", "Non-surgical spinal decompression (DRX9000)", "Minimally invasive spine surgery", "Physiotherapy & rehabilitation"],
+    stay: "Varies by treatment plan",
+  },
+  {
+    slug: "infertility",
+    name: "Fertility & Women's Healthcare",
+    arabic: "الخصوبة وصحة المرأة",
+    short: "IVF, fertility assessment and women's health.",
+    image: "/images/infertility.jpg",
+    icon: "baby",
+    overview:
+      "Discreet, compassionate fertility and gynaecology care. We arrange consultations with fertility specialists and gynaecologists and help you plan each cycle around your travel.",
+    conditions: ["Male and female infertility", "PCOS", "Endometriosis", "Uterine fibroids", "Recurrent pregnancy loss"],
+    procedures: ["IVF / ICSI", "IUI", "Fertility assessment", "Laparoscopic gynaecological surgery", "Hysterectomy"],
+    stay: "2–6 weeks depending on cycle",
   },
   {
     slug: "cosmetic",
@@ -205,27 +257,34 @@ export const treatments: Treatment[] = [
 ];
 
 export const services = [
-  { title: "Hospital Coordination", text: "We shortlist accredited hospitals for your condition and book your appointments.", icon: "hospital" },
-  { title: "Qualified Doctors", text: "Consultations with experienced specialists, including second opinions on your reports.", icon: "stethoscope" },
-  { title: "Medical Visa Help", text: "Invitation letters and guidance for your India medical visa and attendant visa.", icon: "file" },
-  { title: "Airport Services", text: "Pickup and drop-off at the airport, and local transport throughout your stay.", icon: "plane" },
-  { title: "Hotel Booking", text: "Comfortable stays near your hospital, suited to families and long recoveries.", icon: "hotel" },
-  { title: "Interpreter Support", text: "Arabic-speaking coordinators so you understand every step of your care.", icon: "languages" },
+  { title: "Hospital Arrangements", text: "We help patients find suitable hospitals and specialized medical centres according to their treatment requirements and coordinate with hospital teams.", icon: "hospital" },
+  { title: "Doctor Appointments", text: "We coordinate appointments with experienced and qualified doctors across different medical specialties, helping patients access the right consultations.", icon: "stethoscope" },
+  { title: "Airport Pickup & Drop", text: "Our team arranges convenient airport pickup and drop-off services to make arrival and departure comfortable and hassle-free.", icon: "plane" },
+  { title: "Accommodation Assistance", text: "We help arrange comfortable accommodation options, including hotels and serviced apartments with 1BHK, 2BHK and 3BHK options for patients and families.", icon: "hotel" },
+  { title: "Arabic Translation & Language Support", text: "Our Arabic language assistance helps patients communicate with doctors, hospital staff and coordinators more comfortably throughout their medical journey.", icon: "languages" },
+  { title: "Personal Patient Assistance", text: "We provide personalized assistance with hospital visits, appointments, documentation coordination and other essential arrangements.", icon: "assistance" },
+  { title: "24/7 Patient Support", text: "Our support team remains available to assist patients and their families with coordination and guidance throughout their stay in India.", icon: "support" },
+  { title: "Local Transportation", text: "We arrange comfortable transportation for hospital visits, medical appointments, accommodation transfers and other essential travel requirements.", icon: "car" },
 ] as const;
 
 export const steps = [
-  { title: "Share your reports", text: "Send your medical reports on WhatsApp or through our form. Everything stays confidential." },
-  { title: "Get opinion & estimate", text: "We arrange specialist opinions and a written cost estimate from the hospital, usually within 48 hours." },
-  { title: "Visa & travel", text: "We send your medical invitation letter and help plan flights, airport pickup and your hotel." },
-  { title: "Treatment in India", text: "A coordinator stays with you through admission, treatment and discharge." },
-  { title: "Recovery & follow-up", text: "We arrange follow-up consultations — in person or online — after you return home." },
+  { title: "Contact Us", text: "Share your medical requirements and reports with our team." },
+  { title: "Medical Coordination", text: "We coordinate with suitable hospitals and doctors for consultation and treatment options." },
+  { title: "Travel Arrangements", text: "We assist with accommodation, airport transfers and other travel arrangements." },
+  { title: "Hospital Assistance", text: "We help coordinate appointments and support you during your hospital visits." },
+  { title: "Stay & Support", text: "Our team assists with your daily requirements throughout your stay in India." },
+  { title: "Follow-up Assistance", text: "We help coordinate follow-up appointments and communication with healthcare providers." },
 ];
 
 export const whyUs = [
-  { title: "Arabic-speaking team", text: "Clear communication with you and your family from first message to follow-up." },
-  { title: "Transparent estimates", text: "Written estimates from hospitals before you travel — no hidden surprises." },
-  { title: "Accredited hospitals", text: "We work with established multi-specialty hospitals and experienced specialists." },
-  { title: "24/7 on-ground support", text: "A coordinator is available day and night throughout your stay in India." },
+  "Personalized patient assistance",
+  "Hospital and doctor appointment coordination",
+  "Comfortable accommodation arrangements",
+  "Airport pickup and drop facilities",
+  "Arabic language assistance",
+  "Dedicated patient coordinators",
+  "Convenient local transportation",
+  "Support throughout your stay in India",
 ];
 
 export type Video = { id: string; title: string };
@@ -234,7 +293,7 @@ export const testimonials: Record<"success" | "hospital" | "treatments", { label
     label: "Success Stories",
     videos: [
       { id: "2_33ef0d4KE", title: "Safe and Reliable Medical Tourism — Real Experience" },
-      { id: "YWmNbR2sAvY", title: "Why International Patients Choose SHT Healthcare" },
+      { id: "YWmNbR2sAvY", title: "Why International Patients Choose SHT Health Care" },
       { id: "hpa85Yx9ZA8", title: "Trusted Medical Support in India — Patient Review" },
       { id: "pdU1_xg6cSg", title: "Patient Testimony: Trust & Reliability" },
       { id: "t9wilKlb_0M", title: "Excellence in Medical Tourism — Patient Journey" },
@@ -246,7 +305,7 @@ export const testimonials: Record<"success" | "hospital" | "treatments", { label
       { id: "msO2w4orNbA", title: "Consultation to Recovery — Full Testimonial" },
       { id: "o29on4m0btg", title: "Complete Medical Tourism Experience Story" },
       { id: "OnHofv9lAhs", title: "Seamless Medical Journey in India" },
-      { id: "3Wv80IFsDwc", title: "Patient Experience with SHT Healthcare Services" },
+      { id: "3Wv80IFsDwc", title: "Patient Experience with SHT Health Care Services" },
       { id: "yIKGay04-Xg", title: "Patient Testimonial from Saudi Arabia" },
     ],
   },
@@ -270,7 +329,7 @@ export const testimonials: Record<"success" | "hospital" | "treatments", { label
 
 export const galleryImages = Array.from({ length: 25 }, (_, i) => ({
   src: `/images/gallery/g${i + 10}.jpg`,
-  alt: `SHT Healthcare patient care moment ${i + 1}`,
+  alt: `SHT Health Care patient care moment ${i + 1}`,
 }));
 
 export const faqs = [
@@ -302,12 +361,16 @@ export const faqs = [
 
 export const regions = [
   { slug: "saudi-arabia", name: "Saudi Arabia", arabic: "المملكة العربية السعودية", flag: "🇸🇦" },
-  { slug: "uae", name: "United Arab Emirates", arabic: "الإمارات العربية المتحدة", flag: "🇦🇪" },
   { slug: "oman", name: "Oman", arabic: "سلطنة عُمان", flag: "🇴🇲" },
+  { slug: "uae", name: "UAE", arabic: "الإمارات العربية المتحدة", flag: "🇦🇪" },
   { slug: "kuwait", name: "Kuwait", arabic: "الكويت", flag: "🇰🇼" },
   { slug: "qatar", name: "Qatar", arabic: "قطر", flag: "🇶🇦" },
+  { slug: "bahrain", name: "Bahrain", arabic: "البحرين", flag: "🇧🇭" },
   { slug: "africa", name: "Africa", arabic: "أفريقيا", flag: "🌍" },
 ];
+
+/** Countries named in "Countries We Welcome". Africa keeps its own page but is not listed there. */
+export const welcomeCountries = regions.filter((r) => r.slug !== "africa");
 
 export type Post = {
   slug: string;
@@ -382,7 +445,7 @@ export const posts: Post[] = [
 ];
 
 export const disclaimer =
-  "SHT Healthcare Services coordinates access to hospitals, doctors and travel. Diagnosis, treatment plans and medical decisions are made by licensed doctors and hospitals. Information on this website is general and is not medical advice.";
+  "SHT Health Care Services coordinates access to hospitals, doctors and travel. Diagnosis, treatment plans and medical decisions are made by licensed doctors and hospitals. Information on this website is general and is not medical advice.";
 
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export function formatDate(iso: string) {

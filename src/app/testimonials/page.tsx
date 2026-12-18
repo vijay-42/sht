@@ -5,7 +5,7 @@ import { testimonials } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Patient Testimonials",
-  description: "Watch real video stories from international patients who travelled to India for treatment with SHT Healthcare Services.",
+  description: "Watch real video stories from international patients who travelled to India for treatment with SHT Health Care Services.",
 };
 
 export default function TestimonialsPage() {
